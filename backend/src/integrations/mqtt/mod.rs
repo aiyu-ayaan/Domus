@@ -223,6 +223,7 @@ impl IntegrationPlugin for MqttIntegration {
             online: c.connected && discovery::online(&device.config, &get),
             state,
             ip_address: None,
+            config: None,
         })
     }
 

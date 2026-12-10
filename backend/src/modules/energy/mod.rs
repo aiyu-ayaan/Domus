@@ -461,8 +461,12 @@ async fn quarters(pool: &SqlitePool, from: DateTime<Utc>, users: &[&str], makers
 
 async fn overview(State(s): State<AppState>, user: AuthUser) -> ApiResult<Json<Overview>> {
     let settings = load_settings(&s.pool).await;
-    let (solar_devices, devices): (Vec<_>, Vec<_>) =
-        visible_devices(&s, &user).await?.into_iter().partition(|d| settings.solar_device_ids.contains(&d.id));
+    // A device plugged into a metered one is already in that reading, so it is left out of the totals.
+    let (solar_devices, devices): (Vec<_>, Vec<_>) = visible_devices(&s, &user)
+        .await?
+        .into_iter()
+        .filter(|d| d.powered_by.is_none())
+        .partition(|d| settings.solar_device_ids.contains(&d.id));
     let now = Local::now();
     let today = now.date_naive();
     let (cycle_start, cycle_days) = billing_cycle(today, settings.billing_cycle_day as u32);
@@ -486,8 +490,8 @@ async fn overview(State(s): State<AppState>, user: AuthUser) -> ApiResult<Json<O
         .filter_map(|d| {
             let state = d.state();
             let kwh = cycle.get(&d.id).copied().unwrap_or(0.0);
-            let watts = if d.is_online { state.current_power_watts.unwrap_or(0.0) as f64 } else { 0.0 };
-            (state.current_power_watts.is_some() || kwh > 0.0).then(|| DeviceUsage {
+            let watts = d.estimated_watts().unwrap_or(if d.is_online { state.current_power_watts.unwrap_or(0.0) as f64 } else { 0.0 });
+            (state.current_power_watts.is_some() || d.rated_watts.is_some() || kwh > 0.0).then(|| DeviceUsage {
                 device_id: d.id.clone(),
                 name: d.name.clone(),
                 current_watts: watts,
@@ -599,7 +603,10 @@ async fn history(State(s): State<AppState>, user: AuthUser, Query(q): Query<Hist
     let settings = load_settings(&s.pool).await;
     let buckets = Buckets::new(q.range.as_deref(), q.tz.as_deref(), Utc::now());
 
-    let visible: Vec<String> = visible_devices(&s, &user).await?.into_iter().map(|d| d.id).collect();
+    let devices = visible_devices(&s, &user).await?;
+    let visible: Vec<String> = devices.iter().map(|d| d.id.clone()).collect();
+    // Counted in the metered device they are plugged into.
+    let linked: Vec<&String> = devices.iter().filter(|d| d.powered_by.is_some()).map(|d| &d.id).collect();
     if let Some(id) = &q.device_id {
         if !visible.contains(id) {
             return Err(ApiError::NotFound("Device not found".into()));
@@ -631,7 +638,8 @@ async fn history(State(s): State<AppState>, user: AuthUser, Query(q): Query<Hist
 
     for (device_id, hour, part, kwh, watts, samples, peak) in rows {
         // The home's use leaves out solar generation; one device asked for by id is shown as it is.
-        if q.device_id.as_ref().map_or(!visible.contains(&device_id) || settings.solar_device_ids.contains(&device_id), |d| *d != device_id) {
+        let home = || !visible.contains(&device_id) || settings.solar_device_ids.contains(&device_id) || linked.contains(&&device_id);
+        if q.device_id.as_ref().map_or_else(home, |d| *d != device_id) {
             continue;
         }
         let Some((t, i)) = buckets.group_time(&hour, part).and_then(|t| Some((t, buckets.index(t)?))) else { continue };

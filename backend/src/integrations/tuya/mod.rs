@@ -156,6 +156,7 @@ impl IntegrationPlugin for TuyaIntegration {
                                 online: dev.get("online").and_then(Value::as_bool).unwrap_or(false),
                                 state: mapping::state_from_status(&d.config, &mapping::status_map(dev)),
                                 ip_address: None,
+                                config: None,
                             }),
                             None => Err(CoreError::NotFound("device no longer in Smart Life".into())),
                         };

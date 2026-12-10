@@ -86,6 +86,30 @@ async fn update(
         }
         s.manager.repo.set_left_on_alert(&id, minutes).await?;
     }
+    if req.rated_watts.is_some() || req.powered_by.is_some() {
+        // What a device costs is part of the home's bill, so only an administrator sets it.
+        user.require_admin()?;
+        let rated = req.rated_watts.unwrap_or(rec.rated_watts);
+        if rated.is_some_and(|w| !(w > 0.0 && w <= 10_000.0)) {
+            return Err(ApiError::BadRequest("Rated power must be between 0 and 10000 W".into()));
+        }
+        let parent = req.powered_by.unwrap_or(rec.powered_by.clone()).filter(|p| !p.is_empty());
+        if let Some(p) = parent.as_deref().filter(|p| Some(*p) != rec.powered_by.as_deref()) {
+            let mut up = s.manager.get(p).await?;
+            if up.state().current_power_watts.is_none() {
+                return Err(ApiError::BadRequest("A device can only be powered by one that measures power".into()));
+            }
+            // Walk up the chain so a plug is never plugged into itself.
+            for _ in 0..32 {
+                if up.id == id {
+                    return Err(ApiError::BadRequest("A device cannot be powered by itself".into()));
+                }
+                let Some(next) = up.powered_by.clone() else { break };
+                up = s.manager.get(&next).await?;
+            }
+        }
+        s.manager.repo.set_power(&id, rated, parent.as_deref()).await?;
+    }
     s.manager.repo.update_meta(&id, &name, room.as_deref(), icon.as_deref(), req.confirm_changes.unwrap_or(rec.confirm_changes)).await?;
     s.bus.publish(SystemEvent::DeviceUpdated { device_id: id.clone() });
     Ok(Json(s.manager.get(&id).await?.to_dto()))

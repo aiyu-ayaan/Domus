@@ -179,7 +179,25 @@ pub(crate) mod tests {
             last_seen: None,
             confirm_changes: false,
             left_on_alert_minutes: None,
+            rated_watts: None,
+            powered_by: None,
         }
+    }
+
+    #[test]
+    fn rated_power_is_billed_only_while_on_and_unplugged() {
+        let bulb = |state: &str, online: bool| DeviceRecord { state_json: state.into(), is_online: online, rated_watts: Some(9.0), ..device("bulb", None) };
+        assert_eq!(bulb(r#"{"is_on":true}"#, true).estimated_watts(), Some(9.0));
+        assert_eq!(bulb(r#"{"is_on":false}"#, true).estimated_watts(), Some(0.0));
+        assert_eq!(bulb(r#"{"is_on":true}"#, false).estimated_watts(), Some(0.0));
+        // Dimmed: its share of the rating, never below the driver's 10 %.
+        assert_eq!(bulb(r#"{"is_on":true,"brightness":50}"#, true).estimated_watts(), Some(4.5));
+        assert_eq!(bulb(r#"{"is_on":true,"brightness":1}"#, true).estimated_watts(), Some(0.9));
+        // A meter wins over the rating, and a device on a metered plug is counted there.
+        assert_eq!(bulb(r#"{"is_on":true,"current_power_watts":7.5}"#, true).estimated_watts(), None);
+        let plugged = DeviceRecord { powered_by: Some("plug".into()), ..bulb(r#"{"is_on":true}"#, true) };
+        assert_eq!(plugged.estimated_watts(), None);
+        assert_eq!(device("lamp", None).estimated_watts(), None);
     }
 
     #[test]

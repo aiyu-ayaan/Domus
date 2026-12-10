@@ -137,6 +137,7 @@ fn polled(light: &Value) -> PolledState {
         online: light.pointer("/state/reachable").and_then(Value::as_bool).unwrap_or(true),
         state: state_from(light),
         ip_address: None,
+        config: None,
     }
 }
 

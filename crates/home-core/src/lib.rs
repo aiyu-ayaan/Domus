@@ -173,6 +173,15 @@ pub struct DeviceState {
     pub mode: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub filter_life: Option<f32>,
+    /// The device's own display or indicator light, one of `options["led"]` ("Off" when dark).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub led: Option<String>,
+    /// Its buttons are locked.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub child_lock: Option<bool>,
+    /// It beeps when its buttons are pressed or a command arrives.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub buzzer: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub current_power_watts: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -215,6 +224,13 @@ pub struct DeviceCommand {
     pub fan_percent: Option<u8>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mode: Option<String>,
+    /// One of the state's `options["led"]`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub led: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub child_lock: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub buzzer: Option<bool>,
     /// A mood or effect id from `effects`; an empty string stops a running effect.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub effect: Option<String>,
@@ -273,6 +289,15 @@ impl DeviceCommand {
         }
         if let Some(v) = &self.fan_speed {
             state.fan_speed = Some(v.clone());
+        }
+        if let Some(v) = &self.led {
+            state.led = Some(v.clone());
+        }
+        if let Some(v) = self.child_lock {
+            state.child_lock = Some(v);
+        }
+        if let Some(v) = self.buzzer {
+            state.buzzer = Some(v);
         }
         if let Some(v) = self.fan_percent {
             state.fan_percent = Some(v.min(100));
@@ -333,6 +358,8 @@ pub struct PolledState {
     pub state: DeviceState,
     /// Updated IP, if the integration learned a new one.
     pub ip_address: Option<String>,
+    /// Replacement device config, if the integration built a better one (stored in place of the old).
+    pub config: Option<Value>,
 }
 
 /// Lets integrations persist refreshed credentials (e.g. rotated OAuth tokens).
@@ -709,6 +736,13 @@ mod tests {
         cmd.apply_to(&mut state);
         assert_eq!(state.color.as_deref(), Some("#ff5500"));
         assert_eq!(state.color_mode.as_deref(), Some("color"));
+    }
+
+    #[test]
+    fn device_command_apply_to_display_lock_and_buzzer() {
+        let mut state = DeviceState { led: Some("Bright".into()), ..Default::default() };
+        DeviceCommand { led: Some("Off".into()), child_lock: Some(true), buzzer: Some(false), ..Default::default() }.apply_to(&mut state);
+        assert_eq!((state.led.as_deref(), state.child_lock, state.buzzer), (Some("Off"), Some(true), Some(false)));
     }
 
     #[test]

@@ -31,7 +31,13 @@ pub struct PropRef {
 pub struct MiotMap {
     pub service: String,
     pub props: HashMap<String, PropRef>,
+    /// `MAP_VERSION` when built; maps stored by an older build are looked up again.
+    #[serde(default)]
+    pub version: u32,
 }
+
+/// Raise when `map_spec` learns new properties, so adopted devices pick them up.
+pub const MAP_VERSION: u32 = 1;
 
 static INSTANCES: OnceCell<Vec<Value>> = OnceCell::const_new();
 
@@ -104,6 +110,7 @@ pub fn map_spec(spec: &Value) -> MiotMap {
             .and_then(|s| s.get("type")?.as_str().map(|t| urn_name(t).to_string()))
             .unwrap_or_default(),
         props: HashMap::new(),
+        version: MAP_VERSION,
     };
 
     let prop_ref = |siid: u32, p: &Value| -> Option<PropRef> {
@@ -133,9 +140,16 @@ pub fn map_spec(spec: &Value) -> MiotMap {
     for svc in ordered {
         let Some(siid) = svc.get("iid").and_then(Value::as_u64) else { continue };
         let is_primary = primary.as_ref().and_then(|p| p.get("iid")) == svc.get("iid");
+        let display = matches!(urn_name(svc.get("type").and_then(Value::as_str).unwrap_or_default()), "screen" | "indicator-light");
         for p in svc.get("properties").and_then(Value::as_array).into_iter().flatten() {
             let name = urn_name(p.get("type").and_then(Value::as_str).unwrap_or_default());
             let key = match name {
+                // The display: a brightness list on most models, only on/off on some.
+                // shortcut: a stepless display brightness (value-range, e.g. zhimi.airpurifier.mb4) is not offered.
+                "brightness" if display && p.get("value-list").is_some() => "led",
+                "on" if display => "led_on",
+                "physical-controls-locked" => "child_lock",
+                "alarm" => "buzzer",
                 "on" if is_primary => "on",
                 "brightness" if is_primary => "brightness",
                 "color-temperature" if is_primary => "color_temp",
@@ -161,6 +175,21 @@ pub fn map_spec(spec: &Value) -> MiotMap {
     if let Some(mode) = map.props.get_mut("mode") {
         for (_, d) in mode.values.iter_mut().filter(|(_, d)| d == "Favorite") {
             *d = "Manual".into();
+        }
+    }
+    // Display levels as one list whose dark entry is "Off", whatever the model calls it.
+    if let Some(led) = map.props.get_mut("led") {
+        for (_, d) in led.values.iter_mut() {
+            let lower = d.to_lowercase();
+            *d = if lower.contains("close") || lower.contains("off") {
+                "Off".into()
+            } else if lower == "brightness" {
+                // xiaomi.airp.cpa4m names its brightest level this way.
+                "Brightest".into()
+            } else {
+                let mut c = d.chars();
+                c.next().map(|f| f.to_uppercase().chain(c).collect()).unwrap_or_default()
+            };
         }
     }
     map
@@ -256,6 +285,10 @@ pub fn state_from(map: &MiotMap, result: &Value) -> DeviceState {
             "temperature" => s.temperature = f,
             "humidity" => s.humidity = f,
             "filter_life" => s.filter_life = f,
+            "led" => s.led = label(p, v),
+            "led_on" if !map.props.contains_key("led") => s.led = v.as_bool().map(|on| if on { "On" } else { "Off" }.into()),
+            "child_lock" => s.child_lock = v.as_bool(),
+            "buzzer" => s.buzzer = v.as_bool(),
             "power" => s.current_power_watts = f,
             _ => {}
         }
@@ -263,12 +296,15 @@ pub fn state_from(map: &MiotMap, result: &Value) -> DeviceState {
     if s.color_mode.is_none() && s.color_temp.is_some() {
         s.color_mode = Some("white".into());
     }
-    for (key, opt) in [("fan_level", "fan_speed"), ("mode", "mode")] {
+    for (key, opt) in [("fan_level", "fan_speed"), ("mode", "mode"), ("led", "led")] {
         if let Some(p) = map.props.get(key) {
             if !p.values.is_empty() {
                 s.options.insert(opt.into(), p.values.iter().map(|(_, d)| d.clone()).collect());
             }
         }
+    }
+    if map.props.contains_key("led_on") && !map.props.contains_key("led") {
+        s.options.insert("led".into(), vec!["Off".into(), "On".into()]);
     }
     s
 }
@@ -320,6 +356,18 @@ pub fn set_params(did: &str, map: &MiotMap, cmd: &DeviceCommand) -> Vec<Value> {
         if let Some(p) = map.props.get("mode").cloned() {
             push("mode", enum_value(&p, mode));
         }
+    }
+    if let Some(led) = &cmd.led {
+        match map.props.get("led").cloned() {
+            Some(p) => push("led", enum_value(&p, led)),
+            None => push("led_on", json!(led != "Off")),
+        }
+    }
+    if let Some(lock) = cmd.child_lock {
+        push("child_lock", json!(lock));
+    }
+    if let Some(buzzer) = cmd.buzzer {
+        push("buzzer", json!(buzzer));
     }
     if let (Some(speed), Some(p)) = (cmd.fan_percent, map.props.get("fan_percent")) {
         // The level only drives the fan in manual mode, so switch to it as Mi Home's slider does.
@@ -396,6 +444,56 @@ mod tests {
         assert_eq!((&params[0]["piid"], &params[0]["value"]), (&json!(5), &json!(2)));
         assert_eq!((&params[1]["piid"], &params[1]["value"]), (&json!(11), &json!(14)));
         assert_eq!(device_type(&m.service, "zhimi.airpurifier.ma4"), DeviceType::AirPurifier);
+    }
+
+    #[test]
+    fn maps_the_purifier_display_lock_and_buzzer() {
+        // Trimmed from xiaomi.airp.cpa4m: the display is a `screen` service with its own brightness list.
+        let spec = json!({ "services": [
+            { "iid": 2, "type": "urn:miot-spec-v2:service:air-purifier:00007811:xiaomi-cpa4m:1", "properties": [
+                { "iid": 1, "type": "urn:miot-spec-v2:property:on:00000006:xiaomi-cpa4m:1" }
+            ]},
+            { "iid": 6, "type": "urn:miot-spec-v2:service:alarm:00007804:xiaomi-cpa4m:1", "properties": [
+                { "iid": 1, "type": "urn:miot-spec-v2:property:alarm:00000012:xiaomi-cpa4m:1" }
+            ]},
+            { "iid": 8, "type": "urn:miot-spec-v2:service:physical-controls-locked:00007807:xiaomi-cpa4m:1", "properties": [
+                { "iid": 1, "type": "urn:miot-spec-v2:property:physical-controls-locked:0000001D:xiaomi-cpa4m:1" }
+            ]},
+            { "iid": 13, "type": "urn:miot-spec-v2:service:screen:00007806:xiaomi-cpa4m:1", "properties": [
+                { "iid": 2, "type": "urn:miot-spec-v2:property:brightness:0000000D:xiaomi-cpa4m:1",
+                  "value-list": [{"value": 0, "description": "Close"}, {"value": 1, "description": "Bright"}, {"value": 2, "description": "Brightness"}] }
+            ]}
+        ]});
+        let m = map_spec(&spec);
+        // Not a light's brightness, so the clients do not offer light controls.
+        assert!(!m.props.contains_key("brightness"));
+        assert_eq!((m.props["led"].siid, m.props["led"].piid), (13, 2));
+        let s = state_from(&m, &json!([
+            {"did": "x|led", "code": 0, "value": 0},
+            {"did": "x|child_lock", "code": 0, "value": true},
+            {"did": "x|buzzer", "code": 0, "value": false}
+        ]));
+        assert_eq!((s.led.as_deref(), s.child_lock, s.buzzer, s.brightness), (Some("Off"), Some(true), Some(false), None));
+        assert_eq!(s.options["led"], ["Off", "Bright", "Brightest"]);
+        let cmd = DeviceCommand { led: Some("Brightest".into()), child_lock: Some(false), ..Default::default() };
+        let params = set_params("x", &m, &cmd);
+        assert_eq!((&params[0]["siid"], &params[0]["value"]), (&json!(13), &json!(2)));
+        assert_eq!((&params[1]["siid"], &params[1]["value"]), (&json!(8), &json!(false)));
+
+        // zhimi.airpurifier.v7 only switches its indicator light on and off.
+        let v7 = map_spec(&json!({ "services": [
+            { "iid": 2, "type": "urn:miot-spec-v2:service:air-purifier:00007811:zhimi-v7:1", "properties": [
+                { "iid": 1, "type": "urn:miot-spec-v2:property:on:00000006:zhimi-v7:1" }
+            ]},
+            { "iid": 7, "type": "urn:miot-spec-v2:service:indicator-light:00007803:zhimi-v7:1", "properties": [
+                { "iid": 1, "type": "urn:miot-spec-v2:property:on:00000006:zhimi-v7:1" }
+            ]}
+        ]}));
+        assert_eq!(v7.props["on"].siid, 2);
+        let s = state_from(&v7, &json!([{"did": "x|led_on", "code": 0, "value": true}]));
+        assert_eq!((s.led.as_deref(), &s.options["led"]), (Some("On"), &vec!["Off".to_string(), "On".to_string()]));
+        let params = set_params("x", &v7, &DeviceCommand { led: Some("Off".into()), ..Default::default() });
+        assert_eq!((&params[0]["siid"], &params[0]["value"]), (&json!(7), &json!(false)));
     }
 
     #[test]

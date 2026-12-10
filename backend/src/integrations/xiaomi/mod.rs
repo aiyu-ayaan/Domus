@@ -20,6 +20,8 @@ pub struct XiaomiIntegration {
     store: Arc<dyn CredentialStore>,
     broadcast: Vec<String>,
     spec_cache: Mutex<HashMap<String, Option<MiotMap>>>,
+    /// Fresh maps for devices adopted with an older one, by model; `None` when the lookup failed.
+    upgraded: Arc<Mutex<HashMap<String, Option<MiotMap>>>>,
 }
 
 impl XiaomiIntegration {
@@ -28,6 +30,7 @@ impl XiaomiIntegration {
             store,
             broadcast,
             spec_cache: Mutex::new(HashMap::new()),
+            upgraded: Arc::new(Mutex::new(HashMap::new())),
         }
     }
 
@@ -44,6 +47,30 @@ impl XiaomiIntegration {
         };
         self.spec_cache.lock().await.insert(model.to_string(), m.clone());
         m
+    }
+
+    /// The device's stored map, or a fresh one when an older build stored it. The fresh one is handed
+    /// back with the next poll (`PolledState::config`) and stored, so it is looked up once per device.
+    async fn map_of(&self, device: &DeviceContext) -> Option<MiotMap> {
+        let stored = miot_map(&device.config);
+        let (Some(old), Some(model)) = (&stored, device.model.as_deref()) else { return stored };
+        if old.version >= miot::MAP_VERSION {
+            return stored;
+        }
+        let mut upgraded = self.upgraded.lock().await;
+        if let Some(m) = upgraded.get(model) {
+            return m.clone().or(stored);
+        }
+        // Looked up in the background: a slow spec site must not hold up the home's polling.
+        upgraded.insert(model.to_string(), None);
+        let (cache, model) = (self.upgraded.clone(), model.to_string());
+        tokio::spawn(async move {
+            match miot::lookup(&model).await {
+                Ok(fresh) => drop(cache.lock().await.insert(model, fresh)),
+                Err(e) => tracing::warn!("MIoT spec lookup for {model} failed: {e}"),
+            }
+        });
+        stored
     }
 
     /// Device list for one account, signing in again if the session expired.
@@ -198,7 +225,17 @@ impl IntegrationPlugin for XiaomiIntegration {
             .as_deref()
             .ok_or_else(|| integration_err("device has no IP address"))?;
         let token = token_of(&device.secrets)?;
-        let state = match miot_map(&device.config).filter(|m| !m.props.is_empty()) {
+        let map = self.map_of(device).await;
+        // A map newer than the stored one replaces it in the device's config.
+        let config = map
+            .as_ref()
+            .filter(|m| miot_map(&device.config).is_some_and(|old| old.version < m.version))
+            .map(|m| {
+                let mut c = device.config.clone();
+                c["miot"] = json!(m);
+                c
+            });
+        let state = match map.filter(|m| !m.props.is_empty()) {
             Some(map) => {
                 let (_, params) = miot::get_params(&device.external_id, &map);
                 let result = miio::call(host, &token, "get_properties", params).await?;
@@ -213,7 +250,7 @@ impl IntegrationPlugin for XiaomiIntegration {
                 DeviceState::default()
             }
         };
-        Ok(PolledState { online: true, state, ip_address: None })
+        Ok(PolledState { online: true, state, ip_address: None, config })
     }
 
     async fn send_command(&self, device: &DeviceContext, command: &DeviceCommand) -> Result<()> {
@@ -228,7 +265,9 @@ impl IntegrationPlugin for XiaomiIntegration {
             miio::call(host, &token, method, params).await?;
             return Ok(());
         }
-        let map = miot_map(&device.config)
+        let map = self
+            .map_of(device)
+            .await
             .ok_or_else(|| CoreError::Unsupported("this Xiaomi model has no MIoT spec".into()))?;
         let params = miot::set_params(&device.external_id, &map, command);
         if params.is_empty() {

@@ -201,6 +201,7 @@ fn child_polled(c: &Value) -> PolledState {
         online: c.get("status").and_then(Value::as_str) != Some("offline"),
         state: state_from(c, None),
         ip_address: None,
+        config: None,
     }
 }
 
@@ -430,6 +431,7 @@ impl IntegrationPlugin for TapoIntegration {
             online: true,
             state: state_from(&info, energy.as_ref()),
             ip_address: None,
+            config: None,
         })
     }
 

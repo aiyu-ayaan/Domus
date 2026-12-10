@@ -25,11 +25,29 @@ pub struct DeviceRecord {
     pub last_seen: Option<DateTime<Utc>>,
     pub confirm_changes: bool,
     pub left_on_alert_minutes: Option<i64>,
+    pub rated_watts: Option<f64>,
+    pub powered_by: Option<String>,
 }
 
 impl DeviceRecord {
     pub fn state(&self) -> DeviceState {
         serde_json::from_str(&self.state_json).unwrap_or_default()
+    }
+
+    /// The power to bill for a device without a meter: its rated draw while on and online, else 0.
+    /// A dimmed light draws its brightness' share of it.
+    /// `None` when it measures power itself, has no rating, or is powered by a metered device.
+    pub fn estimated_watts(&self) -> Option<f64> {
+        let state = self.state();
+        if state.current_power_watts.is_some() || self.powered_by.is_some() {
+            return None;
+        }
+        let rated = self.rated_watts?;
+        if !self.is_online || state.is_on != Some(true) {
+            return Some(0.0);
+        }
+        // shortcut: linear in brightness with a 10 % floor for the driver; a measured curve per bulb would be exact.
+        Some(state.brightness.map_or(rated, |b| rated * f64::from(b.clamp(10, 100)) / 100.0))
     }
 
     pub fn config(&self) -> Value {
@@ -49,6 +67,8 @@ impl DeviceRecord {
             icon: self.icon.clone(),
             confirm_changes: self.confirm_changes,
             left_on_alert_minutes: self.left_on_alert_minutes,
+            rated_watts: self.rated_watts,
+            powered_by: self.powered_by.clone(),
             is_online: self.is_online,
             state: self.state(),
             last_seen: self.last_seen,
@@ -75,6 +95,10 @@ pub struct DeviceDto {
     pub confirm_changes: bool,
     /// Administrators are told when it stays on longer than this.
     pub left_on_alert_minutes: Option<i64>,
+    /// Watts billed while it is on, for a device that does not measure power.
+    pub rated_watts: Option<f64>,
+    /// The metered device it is plugged into; its use is counted there, not again here.
+    pub powered_by: Option<String>,
     pub is_online: bool,
     pub state: DeviceState,
     pub last_seen: Option<DateTime<Utc>>,
@@ -97,6 +121,12 @@ pub struct UpdateDeviceRequest {
     /// `Some(None)` turns the left-on alert off.
     #[serde(default, with = "double_option")]
     pub left_on_alert_minutes: Option<Option<i64>>,
+    /// `Some(None)` stops billing an estimate.
+    #[serde(default, with = "double_option")]
+    pub rated_watts: Option<Option<f64>>,
+    /// `Some(None)` unlinks it.
+    #[serde(default, with = "double_option")]
+    pub powered_by: Option<Option<String>>,
 }
 
 #[derive(Debug, Deserialize)]

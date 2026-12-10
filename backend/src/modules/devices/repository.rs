@@ -91,6 +91,37 @@ impl DeviceRepository {
             .map(|_| ())
     }
 
+    pub async fn set_power(&self, id: &str, rated_watts: Option<f64>, powered_by: Option<&str>) -> sqlx::Result<()> {
+        sqlx::query("UPDATE devices SET rated_watts = ?, powered_by = ?, updated_at = ? WHERE id = ?")
+            .bind(rated_watts)
+            .bind(powered_by)
+            .bind(Utc::now())
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map(|_| ())
+    }
+
+    pub async fn set_config(&self, id: &str, config_json: &str) -> sqlx::Result<()> {
+        sqlx::query("UPDATE devices SET config_json = ?, updated_at = ? WHERE id = ?")
+            .bind(config_json)
+            .bind(Utc::now())
+            .bind(id)
+            .execute(&self.pool)
+            .await
+            .map(|_| ())
+    }
+
+    /// Devices plugged into `parent` go back to being billed on their own.
+    pub async fn unlink_powered_by(&self, parent: &str) -> sqlx::Result<()> {
+        sqlx::query("UPDATE devices SET powered_by = NULL, updated_at = ? WHERE powered_by = ?")
+            .bind(Utc::now())
+            .bind(parent)
+            .execute(&self.pool)
+            .await
+            .map(|_| ())
+    }
+
     pub async fn update_meta(
         &self,
         id: &str,
@@ -280,6 +311,8 @@ mod tests {
             last_seen: None,
             confirm_changes: false,
             left_on_alert_minutes: None,
+            rated_watts: None,
+            powered_by: None,
         };
         repo.insert(&device).await.unwrap();
         sqlx::query("INSERT INTO air_metrics (device_id, pm25) VALUES ('d1', 20)").execute(&pool).await.unwrap();

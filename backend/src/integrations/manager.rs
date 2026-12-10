@@ -181,6 +181,9 @@ impl DeviceManager {
                 return;
             }
         };
+        // Devices without a meter are billed at their rated power while on. Read from the stored state,
+        // so cloud and pushed devices are counted every tick, not only when they are polled.
+        let estimates: Vec<(String, f64)> = devices.iter().filter_map(|d| Some((d.id.clone(), d.estimated_watts()?))).collect();
         let mut by_type: HashMap<String, Vec<DeviceRecord>> = HashMap::new();
         for d in devices {
             if !include_cloud && d.integration_type == IntegrationType::Tuya.as_str() {
@@ -189,6 +192,13 @@ impl DeviceManager {
             by_type.entry(d.integration_type.clone()).or_default().push(d);
         }
         join_all(by_type.into_iter().map(|(t, recs)| self.poll_group(t, recs))).await;
+        if !estimates.is_empty() {
+            let now = Instant::now();
+            let mut windows = self.windows.lock().await;
+            for (id, watts) in estimates {
+                windows.entry(id).or_insert_with(|| Window::new(now)).power(now, watts, None, self.energy_sample);
+            }
+        }
         self.store_samples().await;
     }
 
@@ -209,6 +219,11 @@ impl DeviceManager {
         match res {
             Ok(p) => {
                 self.failures.lock().await.remove(&rec.id);
+                if let Some(config) = &p.config {
+                    if let Err(e) = self.repo.set_config(&rec.id, &config.to_string()).await {
+                        tracing::warn!("poll: cannot store config for {}: {e}", rec.id);
+                    }
+                }
                 let previous = rec.state();
                 let changed = p.state != previous || p.online != rec.is_online;
                 let stale_seen = rec
@@ -697,6 +712,8 @@ impl DeviceManager {
             last_seen: Some(now),
             confirm_changes: false,
             left_on_alert_minutes: None,
+            rated_watts: None,
+            powered_by: None,
         };
         self.repo.insert(&device).await?;
         self.repo.set_discovery_status(&rec.id, "adopted").await?;
@@ -742,6 +759,8 @@ impl DeviceManager {
             last_seen: Some(now),
             confirm_changes: false,
             left_on_alert_minutes: None,
+            rated_watts: None,
+            powered_by: None,
         };
         self.repo.insert(&device).await?;
         self.repo.delete_discovery_for(&req.integration_type, &d.external_id).await?;
@@ -768,6 +787,7 @@ impl DeviceManager {
     pub async fn remove(&self, device_id: &str) -> Result<(), ApiError> {
         let rec = self.get(device_id).await?;
         self.repo.delete(&rec.id).await?;
+        self.repo.unlink_powered_by(&rec.id).await?;
         if let Some(ext) = &rec.external_id {
             // Forget the discovery entry so the device can be found again.
             self.repo.delete_discovery_for(&rec.integration_type, ext).await?;

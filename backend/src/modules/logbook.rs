@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 /// Fields worth a line in the logbook. Readings (power, PM2.5, temperature) live in the metric tables.
-const FIELDS: [&str; 8] = ["is_on", "brightness", "color_temp", "color", "effect", "fan_speed", "fan_percent", "mode"];
+const FIELDS: [&str; 9] = ["is_on", "brightness", "color_temp", "color", "effect", "fan_speed", "fan_percent", "mode", "led"];
 
 /// Changes to one field this close together are one entry: a dragged slider, or the poll that confirms a command.
 const MERGE: Duration = Duration::from_secs(10);
