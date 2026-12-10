@@ -1,3 +1,11 @@
+## v0.0.1-beta.2 (2026-12-10)
+
+- !beta chore(Release) : Beta release with rated power billing, powered-by links and Xiaomi purifier display, child lock and buzzer controls
+- docs(Energy) : Document rated power, powered-by links and the Xiaomi display mapping with a diagram, and record the end to end checks
+- feat(Android) : Rated power, powered-by link and purifier display, child lock and buzzer controls in the device sheet, estimated watts in the live totals
+- feat(Web) : Rated power, powered-by link and purifier display, child lock and buzzer controls in the device drawer, estimated watts in the live totals
+- feat(Energy) : Bill devices without a meter at their rated power, link devices to the metered plug that powers them, and control the Xiaomi purifier's display, child lock and buzzer
+
 ## v0.0.1-beta.1 (2026-11-05)
 
 - !beta chore(Release) : Beta release with scene toggles that follow their devices
