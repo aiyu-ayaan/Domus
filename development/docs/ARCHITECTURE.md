@@ -283,6 +283,32 @@ flowchart LR
     Q -- no --> NEW["new id"]
 ```
 
+**Devices without a meter (rated power) and devices on a plug (powered by).** A bulb, switch or purifier that
+reports no `current_power_watts` can be given a `rated_watts` (migration `0019`, admin only, Settings of the
+device on web and Android). `DeviceRecord::estimated_watts` turns it into a reading: the rated draw while the
+device is online and on, 0 W otherwise. A dimmed light draws its brightness' share of it, never below 10 %
+(a linear guess; web `drawWatts` and Android `Device.drawWatts` use the same rule). `IntegrationManager::poll_all` feeds that into the device's sampling
+window on every tick (3 s), from the stored state, so cloud and pushed devices count too, and it is stored in
+`energy_metrics` like a meter's row. The bill, slabs, time of use, history, standby and the device's own chart
+then work unchanged.
+
+`powered_by` names the metered device (a smart plug) a device is plugged into. Its use is already in that
+plug's reading, so the linked device gets no estimate and is left out of every home total: `GET /energy/overview`
+drops it before anything is summed and `GET /energy/history` skips its rows unless it is asked for by
+`device_id`. The server only accepts a parent that measures power, never the device itself or a loop, and
+removing the parent unlinks its children. The clients' "using now" figures follow the same rule
+(`drawWatts` on the web, `Device.drawWatts` on Android).
+
+```mermaid
+flowchart LR
+    Meter["Plug with a meter<br/>current_power_watts"] -- "every poll" --> Win["sampling Window"]
+    Rated["Bulb with rated_watts<br/>(not powered_by)"] -- "estimated_watts():<br/>rated while on, else 0<br/>every tick" --> Win
+    Linked["Lamp powered_by the plug"] -. "no estimate,<br/>left out of totals" .-> Meter
+    Win -- "≥ 60 s" --> EM[("energy_metrics")]
+    EM --> Bill["/energy/overview<br/>cycle kWh and cost"]
+    EM --> Hist["/energy/history"]
+```
+
 **Comparing devices.** On the web, the Energy and Air quality charts have a device picker (`DevicePicker`)
 above them. With nothing picked the chart is the home's combined history, as before. Each picked device is
 fetched on its own (`?device_id=` on `/energy/history` and `/air/history`) and drawn as its own line in

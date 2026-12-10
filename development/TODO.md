@@ -361,3 +361,13 @@ Plan and diagram: `development/docs/ROADMAP.md`. Order: each builds on the one b
 - [x] Checked against fake MQTT switches (Node broker + HA discovery, command topics update state): activate/deactivate round trips, scenes stay independent, shared device turns the other scene off only when it goes off, nested scene deactivate switches its devices off, wall-switch changes move scenes; web (headless Chrome) and Android (emulator) follow the lamps live without a reload
 - [ ] Verify on a real Tuya / Tapo device (only fake MQTT devices were used)
 - [x] Rust tests for the scene on rule (`all_on`, `switches_on`); group and nested-scene expansion (`on_targets`) still needs an `AppState` test helper, none exists
+
+## Rated power, powered-by links and Xiaomi display controls (2026-12-10) — issue #9
+- [x] Backend: `rated_watts` and `powered_by` on devices (migration `0019`), estimates sampled into `energy_metrics`, linked devices left out of overview and history totals, parent removal unlinks
+- [x] Xiaomi: display (`led`), child lock and buzzer mapped from MIoT specs; maps of adopted devices upgraded in memory (`MAP_VERSION`)
+- [x] Web drawer and Android sheet: rated power, powered by, display, child lock, buzzer; strings in all 27 web and Android catalogs
+- [x] Dimmed lights billed by brightness (10 % floor, server and both clients); upgraded Xiaomi maps stored through `PolledState::config`
+- [x] Checked end to end on a test server (2026-12-10): fake Zigbee2MQTT plug (60 W), lamp and bulb on Mosquitto, fake `xiaomi.airp.cpa4m` over miIO with the real published spec. Display/lock/buzzer from API, web and Android reach the device; rated bulb sampled at 10 W, 5 W at 50 %, 0 W off; linked lamp adds nothing to overview, history or "using now" on web and Android; validation codes (`rated_power_range`, `powered_by_unmetered`, `powered_by_loop`); removing the plug unlinks the lamp; an old stored map is upgraded and saved after a restart
+- [x] Found and fixed while testing: `DeviceCommand::apply_to` ignored `led` / `child_lock` / `buzzer` (logbook showed no user); web "Drawing power now" left out rated devices
+- [ ] Verify on hardware: a Xiaomi purifier's display, lock and buzzer; a bulb with a rated power adding to the cycle; a lamp on a Tapo plug adding nothing
+- [x] Rust tests, web typecheck and Android `compileDevDebugKotlin` pass (built outside the repo: its disk was full)

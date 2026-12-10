@@ -58,6 +58,16 @@ login (Tuya, Xiaomi, Tapo), a broker address (MQTT) or a bridge and its app key
 | MQTT | form: broker address, port, login | light, switch, plug, fan, sensor, binary sensor from Home Assistant discovery | reads a cache the broker fills | against a Mosquitto broker with Zigbee2MQTT-shaped messages; **no real Zigbee device** |
 | Philips Hue | form: press the bridge button | lights and Hue smart plugs on a bridge | LAN, 3 s; one request per bridge | against a stand-in bridge only; **no real bridge** |
 
+**Xiaomi display, child lock and buzzer.** `miot::map_spec` maps the display (`screen` or `indicator-light`
+service: a brightness list, or only `on`) to `led`, `physical-controls-locked` to `child_lock` and `alarm` to
+`buzzer`. The display's dark level is always called `Off` (`Close`, `led_closed`), so clients can translate it;
+the other levels are the device's own names. A stepless display brightness (`zhimi.airpurifier.mb4`) is not
+offered. Maps are stored in the device's config when it is adopted, so a map carries `version`
+(`MAP_VERSION`): for an older one `XiaomiIntegration::map_of` looks the spec up in the background
+(once per model per run, the stored map is used meanwhile) and the next poll returns the new map in
+`PolledState::config`, which `apply_poll` stores, so later restarts and an offline server keep it. Checked against the published specs of `xiaomi.airp.cpa4m`, `zhimi.airpurifier.ma4` and `zhimi.airpurifier.v7`,
+and end to end against a fake `cpa4m` speaking miIO (web, Android, map upgrade); **not checked on hardware**.
+
 "Not checked" means the code follows the documented protocol and has unit
 tests, but nobody has run it against the device. Tick the box in
 `development/TODO.md` when you do.
