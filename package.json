@@ -1,8 +1,8 @@
 {
   "name": "domus-root",
   "license": "MIT",
-  "version": "0.0.1-beta.1",
-  "build": 8,
+  "version": "0.0.1-beta.2",
+  "build": 9,
   "private": true,
   "description": "Domus - Modern smart home assistant platform",
   "scripts": {
