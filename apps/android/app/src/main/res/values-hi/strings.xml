@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (मौसम, बाहर की हवा और स्थान खोज, आपके सर्वर द्वारा पूछा गया)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (बाहर की हवा की गुणवत्ता, Open-Meteo के ज़रिए)</string>
     <string name="about_license_cams">इसमें Copernicus Atmosphere Monitoring Service की संशोधित जानकारी है</string>
+    <string name="device_display">डिस्प्ले</string>
+    <string name="device_child_lock">चाइल्ड लॉक</string>
+    <string name="device_buzzer">बीप</string>
+    <string name="device_rated_power_title">चालू होने पर पावर</string>
+    <string name="device_rated_power_hint">जो डिवाइस पावर नहीं मापता: चालू रहने तक बिजली बिल में गिना जाता है।</string>
+    <string name="device_powered_by_title">पावर स्रोत</string>
+    <string name="device_powered_by_hint">वह मीटर वाला प्लग जिसमें यह लगा है। इसका उपयोग पहले से उस प्लग की रीडिंग में है, इसलिए दो बार नहीं गिना जाता।</string>
+    <string name="device_powered_by_none">जुड़ा नहीं</string>
+    <string name="code_error_rated_power_range">रेटेड पावर 0 और 10000 W के बीच होनी चाहिए</string>
+    <string name="code_error_powered_by_unmetered">डिवाइस को केवल पावर मापने वाले डिवाइस से ही बिजली मिल सकती है</string>
+    <string name="code_error_powered_by_loop">डिवाइस खुद से बिजली नहीं ले सकता</string>
 </resources>

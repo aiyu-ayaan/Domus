@@ -1076,4 +1076,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (الطقس وهواء الخارج والبحث عن الأماكن، يطلبها خادمك)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (جودة الهواء في الخارج، عبر Open-Meteo)</string>
     <string name="about_license_cams">يتضمن معلومات معدّلة من Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">الشاشة</string>
+    <string name="device_child_lock">قفل الأطفال</string>
+    <string name="device_buzzer">الصفير</string>
+    <string name="device_rated_power_title">الطاقة عند التشغيل</string>
+    <string name="device_rated_power_hint">لجهاز لا يقيس الطاقة: تُحتسب في فاتورة الكهرباء أثناء تشغيله.</string>
+    <string name="device_powered_by_title">يعمل عبر</string>
+    <string name="device_powered_by_hint">المقبس الذكي الموصول به. استهلاكه محسوب بالفعل في قراءة ذلك المقبس، فلا يُحتسب مرتين.</string>
+    <string name="device_powered_by_none">غير مرتبط</string>
+    <string name="code_error_rated_power_range">يجب أن تكون الطاقة المقدرة بين 0 و10000 واط</string>
+    <string name="code_error_powered_by_unmetered">لا يمكن تغذية جهاز إلا من جهاز يقيس الطاقة</string>
+    <string name="code_error_powered_by_loop">لا يمكن أن يتغذى جهاز من نفسه</string>
 </resources>

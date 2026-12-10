@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (weather, outdoor air and place search, asked by your server)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (outdoor air quality, through Open-Meteo)</string>
     <string name="about_license_cams">Contains modified Copernicus Atmosphere Monitoring Service information</string>
+    <string name="device_display">Display</string>
+    <string name="device_child_lock">Child lock</string>
+    <string name="device_buzzer">Beeps</string>
+    <string name="device_rated_power_title">Power when on</string>
+    <string name="device_rated_power_hint">For a device that does not measure power: counted in the electricity bill while it is on.</string>
+    <string name="device_powered_by_title">Powered by</string>
+    <string name="device_powered_by_hint">The metered plug it is plugged into. Its use is already in that plug\'s reading, so it is not counted twice.</string>
+    <string name="device_powered_by_none">Not linked</string>
+    <string name="code_error_rated_power_range">Rated power must be between 0 and 10000 W</string>
+    <string name="code_error_powered_by_unmetered">A device can only be powered by one that measures power</string>
+    <string name="code_error_powered_by_loop">A device cannot be powered by itself</string>
 </resources>

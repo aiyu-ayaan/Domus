@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (cuaca, udara luar dan pencarian tempat, diminta oleh server Anda)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (kualitas udara luar, lewat Open-Meteo)</string>
     <string name="about_license_cams">Berisi informasi Copernicus Atmosphere Monitoring Service yang telah diubah</string>
+    <string name="device_display">Layar</string>
+    <string name="device_child_lock">Kunci anak</string>
+    <string name="device_buzzer">Bunyi bip</string>
+    <string name="device_rated_power_title">Daya saat menyala</string>
+    <string name="device_rated_power_hint">Untuk perangkat yang tidak mengukur daya: dihitung dalam tagihan listrik selama menyala.</string>
+    <string name="device_powered_by_title">Daya dari</string>
+    <string name="device_powered_by_hint">Colokan pintar berpengukur tempat perangkat ini terpasang. Pemakaiannya sudah ada di pembacaan colokan itu, jadi tidak dihitung dua kali.</string>
+    <string name="device_powered_by_none">Tidak ditautkan</string>
+    <string name="code_error_rated_power_range">Daya terukur harus antara 0 dan 10000 W</string>
+    <string name="code_error_powered_by_unmetered">Perangkat hanya bisa mendapat daya dari perangkat yang mengukur daya</string>
+    <string name="code_error_powered_by_loop">Perangkat tidak bisa mendapat daya dari dirinya sendiri</string>
 </resources>

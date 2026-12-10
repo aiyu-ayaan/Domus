@@ -78,7 +78,7 @@ import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
 /** Does the home measure power / air? The Analytics tab and its two sections exist only for what it does. */
-fun List<Device>.measuresPower() = any { it.state.watts != null || it.state.todayKwh != null }
+fun List<Device>.measuresPower() = any { it.state.watts != null || it.state.todayKwh != null || it.ratedWatts != null }
 fun List<Device>.measuresAir() = any { it.type == "air_purifier" || it.state.pm25 != null }
 
 // "live" is what the devices report right now, sampled by the app while the page is open.
@@ -350,7 +350,7 @@ private fun ColumnScope.ElectricitySection() {
     val currency = overview.settings.currency
 
     val liveWatts = devices.usingWatts(overview.settings.solarDeviceIds)
-    val wattsToDisplay = if (devices.any { it.isOnline && it.state.watts != null }) liveWatts else overview.watts
+    val wattsToDisplay = if (devices.any { it.isOnline && it.drawWatts != null }) liveWatts else overview.watts
 
     val summary: @Composable ColumnScope.() -> Unit = {
         Surface(color = c.primaryContainer, contentColor = c.onPrimaryContainer, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.fillMaxWidth().enterStaggered(0)) {

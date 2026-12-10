@@ -1052,4 +1052,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (météo, air extérieur et recherche de lieux, interrogé par votre serveur)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (qualité de l’air extérieur, via Open-Meteo)</string>
     <string name="about_license_cams">Contient des informations modifiées du Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">Écran</string>
+    <string name="device_child_lock">Verrouillage enfant</string>
+    <string name="device_buzzer">Bips</string>
+    <string name="device_rated_power_title">Puissance allumé</string>
+    <string name="device_rated_power_hint">Pour un appareil qui ne mesure pas sa puissance : compté dans la facture d\'électricité tant qu\'il est allumé.</string>
+    <string name="device_powered_by_title">Alimenté par</string>
+    <string name="device_powered_by_hint">La prise avec mesure sur laquelle il est branché. Sa consommation figure déjà dans cette prise, elle n\'est pas comptée deux fois.</string>
+    <string name="device_powered_by_none">Non lié</string>
+    <string name="code_error_rated_power_range">La puissance nominale doit être comprise entre 0 et 10000 W</string>
+    <string name="code_error_powered_by_unmetered">Un appareil ne peut être alimenté que par un appareil qui mesure la puissance</string>
+    <string name="code_error_powered_by_loop">Un appareil ne peut pas s\'alimenter lui-même</string>
 </resources>

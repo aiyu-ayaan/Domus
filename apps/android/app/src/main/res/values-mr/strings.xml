@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (हवामान, बाहेरील हवा आणि ठिकाण शोध, तुमचा सर्व्हर विचारतो)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (बाहेरील हवेची गुणवत्ता, Open-Meteo द्वारे)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service ची सुधारित माहिती समाविष्ट</string>
+    <string name="device_display">डिस्प्ले</string>
+    <string name="device_child_lock">चाइल्ड लॉक</string>
+    <string name="device_buzzer">बीप</string>
+    <string name="device_rated_power_title">चालू असताना पॉवर</string>
+    <string name="device_rated_power_hint">जे उपकरण पॉवर मोजत नाही: चालू असेपर्यंत वीज बिलात मोजले जाते.</string>
+    <string name="device_powered_by_title">पॉवर स्रोत</string>
+    <string name="device_powered_by_hint">ज्या मीटर असलेल्या प्लगला ते जोडले आहे. त्याचा वापर आधीच त्या प्लगच्या रीडिंगमध्ये आहे, म्हणून दोनदा मोजला जात नाही.</string>
+    <string name="device_powered_by_none">जोडलेले नाही</string>
+    <string name="code_error_rated_power_range">रेटेड पॉवर 0 ते 10000 W दरम्यान असावी</string>
+    <string name="code_error_powered_by_unmetered">उपकरणाला फक्त पॉवर मोजणाऱ्या उपकरणाकडूनच वीज मिळू शकते</string>
+    <string name="code_error_powered_by_loop">उपकरण स्वतःकडून वीज घेऊ शकत नाही</string>
 </resources>

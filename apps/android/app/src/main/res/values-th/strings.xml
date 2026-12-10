@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (สภาพอากาศ อากาศภายนอก และค้นหาสถานที่ เซิร์ฟเวอร์ของคุณเป็นผู้ขอ)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (คุณภาพอากาศภายนอก ผ่าน Open-Meteo)</string>
     <string name="about_license_cams">มีข้อมูลที่ดัดแปลงจาก Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">หน้าจอ</string>
+    <string name="device_child_lock">ล็อกป้องกันเด็ก</string>
+    <string name="device_buzzer">เสียงบี๊บ</string>
+    <string name="device_rated_power_title">กำลังไฟเมื่อเปิด</string>
+    <string name="device_rated_power_hint">สำหรับอุปกรณ์ที่ไม่วัดกำลังไฟ: นับรวมในค่าไฟขณะที่เปิดอยู่</string>
+    <string name="device_powered_by_title">จ่ายไฟจาก</string>
+    <string name="device_powered_by_hint">ปลั๊กวัดไฟที่เสียบอยู่ การใช้ไฟของอุปกรณ์อยู่ในค่าที่ปลั๊กนั้นวัดแล้ว จึงไม่นับซ้ำ</string>
+    <string name="device_powered_by_none">ไม่ได้เชื่อมโยง</string>
+    <string name="code_error_rated_power_range">กำลังไฟพิกัดต้องอยู่ระหว่าง 0 ถึง 10000 W</string>
+    <string name="code_error_powered_by_unmetered">อุปกรณ์รับไฟได้จากอุปกรณ์ที่วัดกำลังไฟเท่านั้น</string>
+    <string name="code_error_powered_by_loop">อุปกรณ์รับไฟจากตัวเองไม่ได้</string>
 </resources>

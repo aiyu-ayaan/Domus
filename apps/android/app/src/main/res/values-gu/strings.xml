@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (હવામાન, બહારની હવા અને સ્થળ શોધ, તમારા સર્વર દ્વારા)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (બહારની હવાની ગુણવત્તા, Open-Meteo દ્વારા)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service ની સંશોધિત માહિતી ધરાવે છે</string>
+    <string name="device_display">ડિસ્પ્લે</string>
+    <string name="device_child_lock">ચાઇલ્ડ લૉક</string>
+    <string name="device_buzzer">બીપ</string>
+    <string name="device_rated_power_title">ચાલુ હોય ત્યારે પાવર</string>
+    <string name="device_rated_power_hint">જે ઉપકરણ પાવર માપતું નથી: ચાલુ હોય ત્યાં સુધી વીજળી બિલમાં ગણાય છે.</string>
+    <string name="device_powered_by_title">પાવર સ્રોત</string>
+    <string name="device_powered_by_hint">જે મીટરવાળા પ્લગમાં તે લાગેલું છે. તેનો વપરાશ એ પ્લગના રીડિંગમાં જ છે, તેથી બે વાર ગણાતો નથી.</string>
+    <string name="device_powered_by_none">જોડાયેલ નથી</string>
+    <string name="code_error_rated_power_range">રેટેડ પાવર 0 અને 10000 W વચ્ચે હોવો જોઈએ</string>
+    <string name="code_error_powered_by_unmetered">ઉપકરણને માત્ર પાવર માપતા ઉપકરણથી જ પાવર મળી શકે</string>
+    <string name="code_error_powered_by_loop">ઉપકરણ પોતાનાથી પાવર મેળવી શકતું નથી</string>
 </resources>

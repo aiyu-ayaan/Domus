@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (Wetter, Außenluft und Ortssuche, abgefragt von Ihrem Server)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (Luftqualität draußen, über Open-Meteo)</string>
     <string name="about_license_cams">Enthält veränderte Informationen des Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">Anzeige</string>
+    <string name="device_child_lock">Kindersicherung</string>
+    <string name="device_buzzer">Signaltöne</string>
+    <string name="device_rated_power_title">Leistung im Betrieb</string>
+    <string name="device_rated_power_hint">Für Geräte ohne Strommessung: wird auf der Stromrechnung gezählt, solange das Gerät an ist.</string>
+    <string name="device_powered_by_title">Versorgt über</string>
+    <string name="device_powered_by_hint">Die messende Steckdose, an der es hängt. Sein Verbrauch steckt schon in deren Messung und wird nicht doppelt gezählt.</string>
+    <string name="device_powered_by_none">Nicht verknüpft</string>
+    <string name="code_error_rated_power_range">Die Nennleistung muss zwischen 0 und 10000 W liegen</string>
+    <string name="code_error_powered_by_unmetered">Ein Gerät kann nur über ein Gerät versorgt werden, das Strom misst</string>
+    <string name="code_error_powered_by_loop">Ein Gerät kann sich nicht selbst versorgen</string>
 </resources>

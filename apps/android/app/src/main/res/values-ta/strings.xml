@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (வானிலை, வெளிப்புறக் காற்று, இடத் தேடல்; உங்கள் சர்வர் கேட்கிறது)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (வெளிப்புறக் காற்றுத் தரம், Open-Meteo வழியாக)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service இன் மாற்றப்பட்ட தகவல்கள் உள்ளன</string>
+    <string name="device_display">டிஸ்ப்ளே</string>
+    <string name="device_child_lock">குழந்தைப் பூட்டு</string>
+    <string name="device_buzzer">பீப் ஒலி</string>
+    <string name="device_rated_power_title">இயக்கத்தில் மின்திறன்</string>
+    <string name="device_rated_power_hint">மின்திறனை அளக்காத சாதனத்திற்கு: இயக்கத்தில் இருக்கும்வரை மின் கட்டணத்தில் கணக்கிடப்படும்.</string>
+    <string name="device_powered_by_title">மின் ஆதாரம்</string>
+    <string name="device_powered_by_hint">இது இணைக்கப்பட்டுள்ள அளவீட்டு பிளக். இதன் பயன்பாடு ஏற்கனவே அந்த பிளக்கின் அளவீட்டில் உள்ளது, எனவே இருமுறை கணக்கிடப்படாது.</string>
+    <string name="device_powered_by_none">இணைக்கப்படவில்லை</string>
+    <string name="code_error_rated_power_range">மதிப்பிடப்பட்ட மின்திறன் 0 முதல் 10000 W வரை இருக்க வேண்டும்</string>
+    <string name="code_error_powered_by_unmetered">மின்திறனை அளக்கும் சாதனத்திலிருந்து மட்டுமே ஒரு சாதனம் மின்சாரம் பெற முடியும்</string>
+    <string name="code_error_powered_by_loop">ஒரு சாதனம் தன்னிடமிருந்தே மின்சாரம் பெற முடியாது</string>
 </resources>

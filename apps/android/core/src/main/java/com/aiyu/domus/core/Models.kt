@@ -140,6 +140,10 @@ data class DeviceState(
     @SerialName("fan_cadr") val fanCadr: List<Int>? = null,
     val mode: String? = null,
     @SerialName("filter_life") val filterLife: Float? = null,
+    /** The device's own display light, one of `options["led"]` ("Off" when dark). */
+    val led: String? = null,
+    @SerialName("child_lock") val childLock: Boolean? = null,
+    val buzzer: Boolean? = null,
     @SerialName("current_power_watts") val watts: Float? = null,
     val voltage: Float? = null,
     @SerialName("current_amps") val amps: Float? = null,
@@ -168,6 +172,9 @@ data class DeviceCommand(
     @SerialName("fan_speed") val fanSpeed: String? = null,
     @SerialName("fan_percent") val fanPercent: Int? = null,
     val mode: String? = null,
+    val led: String? = null,
+    @SerialName("child_lock") val childLock: Boolean? = null,
+    val buzzer: Boolean? = null,
     /** A mood or effect id from the server's catalog; an empty string stops a running effect. */
     val effect: String? = null,
 )
@@ -245,7 +252,18 @@ data class Device(
     @SerialName("confirm_changes") val confirmChanges: Boolean = false,
     /** Administrators are notified when it stays on longer than this; null = never. */
     @SerialName("left_on_alert_minutes") val leftOnAlertMinutes: Int? = null,
+    /** Watts billed while it is on, for a device that does not measure power. */
+    @SerialName("rated_watts") val ratedWatts: Double? = null,
+    /** The metered device it is plugged into; its use is counted there, not again. */
+    @SerialName("powered_by") val poweredBy: String? = null,
 ) {
+    /** Measured power, else the rated draw while on (scaled by brightness); null when neither is known or a plug carries it. */
+    val drawWatts: Double?
+        get() = if (poweredBy != null) null else state.watts?.toDouble() ?: ratedWatts?.let { rated ->
+            // A dimmed light draws its brightness' share, never below 10 % (same rule as the server).
+            if (state.isOn != true) 0.0 else state.brightness?.let { rated * it.coerceIn(10, 100) / 100.0 } ?: rated
+        }
+
     /** What the server will report once [cmd] lands; shown at once so controls feel instant. */
     fun applying(cmd: DeviceCommand) = copy(
         state = state.copy(
@@ -257,6 +275,9 @@ data class Device(
             fanSpeed = cmd.fanSpeed ?: state.fanSpeed,
             fanPercent = cmd.fanPercent ?: state.fanPercent,
             mode = cmd.mode ?: state.mode,
+            led = cmd.led ?: state.led,
+            childLock = cmd.childLock ?: state.childLock,
+            buzzer = cmd.buzzer ?: state.buzzer,
             // A plain color or white command ends an effect; an effect command starts ("" stops) one.
             effect = when {
                 cmd.effect != null -> cmd.effect.ifEmpty { null }
@@ -330,8 +351,8 @@ data class EnergySettings(
     @SerialName("export_rate") val exportRate: Double = 0.0,
 )
 
-/** What the home draws right now: online metered devices, solar generation left out. */
-fun List<Device>.usingWatts(solar: List<String>): Double = filter { it.isOnline && it.id !in solar }.mapNotNull { it.state.watts }.sum().toDouble()
+/** What the home draws right now: online metered and rated devices, solar generation and plugged-in devices left out. */
+fun List<Device>.usingWatts(solar: List<String>): Double = filter { it.isOnline && it.id !in solar }.mapNotNull { it.drawWatts }.sum()
 
 /** Energy through the grid connection, worked out per quarter hour from metered use and generation. */
 @Serializable

@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo（天氣、室外空氣和地點搜尋，由你的伺服器請求）</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service（室外空氣品質，經由 Open-Meteo）</string>
     <string name="about_license_cams">含有經修改的 Copernicus Atmosphere Monitoring Service 資訊</string>
+    <string name="device_display">顯示螢幕</string>
+    <string name="device_child_lock">兒童鎖</string>
+    <string name="device_buzzer">提示音</string>
+    <string name="device_rated_power_title">開啟時功率</string>
+    <string name="device_rated_power_hint">適用於不測量功率的裝置：開啟期間計入電費。</string>
+    <string name="device_powered_by_title">供電來源</string>
+    <string name="device_powered_by_hint">它所插的計量插座。其用電已包含在該插座的讀數中，因此不會重複計算。</string>
+    <string name="device_powered_by_none">未連結</string>
+    <string name="code_error_rated_power_range">額定功率必須介於 0 到 10000 W</string>
+    <string name="code_error_powered_by_unmetered">裝置只能由會測量功率的裝置供電</string>
+    <string name="code_error_powered_by_loop">裝置不能由自身供電</string>
 </resources>

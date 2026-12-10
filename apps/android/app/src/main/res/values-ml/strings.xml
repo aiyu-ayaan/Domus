@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (കാലാവസ്ഥ, പുറത്തെ വായു, സ്ഥല തിരയൽ; നിങ്ങളുടെ സെർവർ ചോദിക്കുന്നു)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (പുറത്തെ വായു ഗുണനിലവാരം, Open-Meteo വഴി)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service-ന്റെ മാറ്റം വരുത്തിയ വിവരങ്ങൾ ഉൾക്കൊള്ളുന്നു</string>
+    <string name="device_display">ഡിസ്‌പ്ലേ</string>
+    <string name="device_child_lock">ചൈൽഡ് ലോക്ക്</string>
+    <string name="device_buzzer">ബീപ്പ്</string>
+    <string name="device_rated_power_title">ഓൺ ആയിരിക്കുമ്പോഴുള്ള പവർ</string>
+    <string name="device_rated_power_hint">പവർ അളക്കാത്ത ഉപകരണത്തിന്: ഓൺ ആയിരിക്കുന്നിടത്തോളം വൈദ്യുതി ബില്ലിൽ കണക്കാക്കും.</string>
+    <string name="device_powered_by_title">പവർ സ്രോതസ്സ്</string>
+    <string name="device_powered_by_hint">ഇത് ഘടിപ്പിച്ചിരിക്കുന്ന മീറ്ററുള്ള പ്ലഗ്. ഇതിന്റെ ഉപയോഗം ആ പ്ലഗിന്റെ റീഡിംഗിൽ തന്നെയുണ്ട്, അതിനാൽ രണ്ടുതവണ കണക്കാക്കില്ല.</string>
+    <string name="device_powered_by_none">ബന്ധിപ്പിച്ചിട്ടില്ല</string>
+    <string name="code_error_rated_power_range">റേറ്റഡ് പവർ 0-നും 10000 W-നും ഇടയിലായിരിക്കണം</string>
+    <string name="code_error_powered_by_unmetered">പവർ അളക്കുന്ന ഉപകരണത്തിൽ നിന്ന് മാത്രമേ ഒരു ഉപകരണത്തിന് പവർ ലഭിക്കൂ</string>
+    <string name="code_error_powered_by_loop">ഒരു ഉപകരണത്തിന് സ്വയം പവർ നൽകാനാവില്ല</string>
 </resources>

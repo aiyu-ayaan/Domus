@@ -1060,4 +1060,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (pogoda, powietrze na zewnątrz i wyszukiwanie miejsc, pytany przez Twój serwer)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (jakość powietrza na zewnątrz, przez Open-Meteo)</string>
     <string name="about_license_cams">Zawiera zmodyfikowane informacje Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">Wyświetlacz</string>
+    <string name="device_child_lock">Blokada rodzicielska</string>
+    <string name="device_buzzer">Sygnały dźwiękowe</string>
+    <string name="device_rated_power_title">Moc po włączeniu</string>
+    <string name="device_rated_power_hint">Dla urządzenia, które nie mierzy mocy: liczone w rachunku za prąd, dopóki jest włączone.</string>
+    <string name="device_powered_by_title">Zasilane przez</string>
+    <string name="device_powered_by_hint">Gniazdko z pomiarem, do którego jest podłączone. Jego zużycie jest już w odczycie gniazdka, więc nie jest liczone dwa razy.</string>
+    <string name="device_powered_by_none">Niepowiązane</string>
+    <string name="code_error_rated_power_range">Moc znamionowa musi wynosić od 0 do 10000 W</string>
+    <string name="code_error_powered_by_unmetered">Urządzenie może być zasilane tylko przez urządzenie mierzące moc</string>
+    <string name="code_error_powered_by_loop">Urządzenie nie może zasilać samego siebie</string>
 </resources>

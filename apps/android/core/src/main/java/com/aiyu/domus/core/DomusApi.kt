@@ -142,6 +142,10 @@ class DomusApi(val baseUrl: String, pin: String?, connectSeconds: Long = 6, priv
         call("PATCH", "/devices/$id", Device.serializer(), buildJsonObject { put("confirm_changes", on) }.toString())
     suspend fun setLeftOnAlert(id: String, minutes: Int?) =
         call("PATCH", "/devices/$id", Device.serializer(), buildJsonObject { put("left_on_alert_minutes", minutes) }.toString())
+    suspend fun setRatedWatts(id: String, watts: Double?) =
+        call("PATCH", "/devices/$id", Device.serializer(), buildJsonObject { put("rated_watts", watts) }.toString())
+    suspend fun setPoweredBy(id: String, parent: String?) =
+        call("PATCH", "/devices/$id", Device.serializer(), buildJsonObject { put("powered_by", parent) }.toString())
     suspend fun refresh(id: String) = call("POST", "/devices/$id/refresh", Device.serializer())
     suspend fun matter() = call("GET", "/matter", MatterBridge.serializer())
     suspend fun saveMatter(enabled: Boolean, devices: List<String>) =

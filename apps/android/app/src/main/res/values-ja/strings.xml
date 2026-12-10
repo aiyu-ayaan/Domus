@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo（天気・屋外の空気・地名検索。サーバーが取得）</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service（屋外の大気質。Open-Meteo経由）</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service の情報を加工して含みます</string>
+    <string name="device_display">ディスプレイ</string>
+    <string name="device_child_lock">チャイルドロック</string>
+    <string name="device_buzzer">操作音</string>
+    <string name="device_rated_power_title">オン時の消費電力</string>
+    <string name="device_rated_power_hint">電力を測定しない機器用：オンの間、電気料金に計上されます。</string>
+    <string name="device_powered_by_title">電源元</string>
+    <string name="device_powered_by_hint">接続先の電力測定付きプラグ。使用量はそのプラグの測定値に含まれるため、二重に計上されません。</string>
+    <string name="device_powered_by_none">未リンク</string>
+    <string name="code_error_rated_power_range">定格電力は 0〜10000 W にしてください</string>
+    <string name="code_error_powered_by_unmetered">電源元にできるのは電力を測定する機器だけです</string>
+    <string name="code_error_powered_by_loop">機器を自分自身の電源元にはできません</string>
 </resources>

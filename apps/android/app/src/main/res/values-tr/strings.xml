@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (hava durumu, dış hava ve yer arama; sunucunuz sorar)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (dış hava kalitesi, Open-Meteo üzerinden)</string>
     <string name="about_license_cams">Değiştirilmiş Copernicus Atmosphere Monitoring Service bilgileri içerir</string>
+    <string name="device_display">Ekran</string>
+    <string name="device_child_lock">Çocuk kilidi</string>
+    <string name="device_buzzer">Bip sesleri</string>
+    <string name="device_rated_power_title">Açıkken güç</string>
+    <string name="device_rated_power_hint">Güç ölçmeyen bir cihaz için: açık olduğu sürece elektrik faturasına sayılır.</string>
+    <string name="device_powered_by_title">Güç kaynağı</string>
+    <string name="device_powered_by_hint">Takılı olduğu ölçümlü priz. Tüketimi zaten o prizin ölçümünde olduğundan iki kez sayılmaz.</string>
+    <string name="device_powered_by_none">Bağlı değil</string>
+    <string name="code_error_rated_power_range">Nominal güç 0 ile 10000 W arasında olmalı</string>
+    <string name="code_error_powered_by_unmetered">Bir cihaz yalnızca güç ölçen bir cihazdan beslenebilir</string>
+    <string name="code_error_powered_by_loop">Bir cihaz kendisinden beslenemez</string>
 </resources>

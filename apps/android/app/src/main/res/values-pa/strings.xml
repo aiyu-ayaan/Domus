@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (ਮੌਸਮ, ਬਾਹਰ ਦੀ ਹਵਾ ਅਤੇ ਥਾਂ ਖੋਜ, ਤੁਹਾਡਾ ਸਰਵਰ ਪੁੱਛਦਾ ਹੈ)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (ਬਾਹਰ ਦੀ ਹਵਾ ਦੀ ਗੁਣਵੱਤਾ, Open-Meteo ਰਾਹੀਂ)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service ਦੀ ਸੋਧੀ ਜਾਣਕਾਰੀ ਸ਼ਾਮਲ ਹੈ</string>
+    <string name="device_display">ਡਿਸਪਲੇ</string>
+    <string name="device_child_lock">ਚਾਈਲਡ ਲੌਕ</string>
+    <string name="device_buzzer">ਬੀਪ</string>
+    <string name="device_rated_power_title">ਚਾਲੂ ਹੋਣ \'ਤੇ ਪਾਵਰ</string>
+    <string name="device_rated_power_hint">ਜੋ ਡਿਵਾਈਸ ਪਾਵਰ ਨਹੀਂ ਮਾਪਦਾ: ਚਾਲੂ ਰਹਿਣ ਤੱਕ ਬਿਜਲੀ ਬਿੱਲ ਵਿੱਚ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।</string>
+    <string name="device_powered_by_title">ਪਾਵਰ ਸਰੋਤ</string>
+    <string name="device_powered_by_hint">ਮੀਟਰ ਵਾਲਾ ਪਲੱਗ ਜਿਸ ਵਿੱਚ ਇਹ ਲੱਗਾ ਹੈ। ਇਸਦੀ ਵਰਤੋਂ ਪਹਿਲਾਂ ਹੀ ਉਸ ਪਲੱਗ ਦੀ ਰੀਡਿੰਗ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਦੋ ਵਾਰ ਨਹੀਂ ਗਿਣੀ ਜਾਂਦੀ।</string>
+    <string name="device_powered_by_none">ਜੁੜਿਆ ਨਹੀਂ</string>
+    <string name="code_error_rated_power_range">ਰੇਟਡ ਪਾਵਰ 0 ਅਤੇ 10000 W ਦੇ ਵਿਚਕਾਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ</string>
+    <string name="code_error_powered_by_unmetered">ਡਿਵਾਈਸ ਨੂੰ ਸਿਰਫ਼ ਪਾਵਰ ਮਾਪਣ ਵਾਲੇ ਡਿਵਾਈਸ ਤੋਂ ਹੀ ਬਿਜਲੀ ਮਿਲ ਸਕਦੀ ਹੈ</string>
+    <string name="code_error_powered_by_loop">ਡਿਵਾਈਸ ਆਪਣੇ ਆਪ ਤੋਂ ਬਿਜਲੀ ਨਹੀਂ ਲੈ ਸਕਦਾ</string>
 </resources>

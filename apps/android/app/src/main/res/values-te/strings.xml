@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (వాతావరణం, బయటి గాలి, ప్రదేశ శోధన; మీ సర్వర్ అడుగుతుంది)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (బయటి గాలి నాణ్యత, Open-Meteo ద్వారా)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service యొక్క మార్చిన సమాచారం ఉంది</string>
+    <string name="device_display">డిస్‌ప్లే</string>
+    <string name="device_child_lock">చైల్డ్ లాక్</string>
+    <string name="device_buzzer">బీప్</string>
+    <string name="device_rated_power_title">ఆన్‌లో ఉన్నప్పుడు పవర్</string>
+    <string name="device_rated_power_hint">పవర్ కొలవని పరికరానికి: ఆన్‌లో ఉన్నంతకాలం కరెంటు బిల్లులో లెక్కిస్తారు.</string>
+    <string name="device_powered_by_title">పవర్ మూలం</string>
+    <string name="device_powered_by_hint">ఇది కనెక్ట్ అయిన మీటర్ ఉన్న ప్లగ్. దీని వినియోగం ఇప్పటికే ఆ ప్లగ్ రీడింగ్‌లో ఉంది, కాబట్టి రెండుసార్లు లెక్కించబడదు.</string>
+    <string name="device_powered_by_none">లింక్ కాలేదు</string>
+    <string name="code_error_rated_power_range">రేటెడ్ పవర్ 0 నుండి 10000 W మధ్య ఉండాలి</string>
+    <string name="code_error_powered_by_unmetered">పవర్ కొలిచే పరికరం నుండే పరికరానికి పవర్ అందించవచ్చు</string>
+    <string name="code_error_powered_by_loop">పరికరం తన నుండే పవర్ పొందలేదు</string>
 </resources>

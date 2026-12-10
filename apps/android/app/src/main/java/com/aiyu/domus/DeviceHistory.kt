@@ -54,6 +54,7 @@ private val FieldLabels = mapOf(
     "fan_speed" to R.string.device_fan_speed,
     "fan_percent" to R.string.device_fan_speed,
     "mode" to R.string.device_mode,
+    "led" to R.string.device_display,
 )
 
 /** The device's recent changes and who made them, newest first (the same logbook the web shows). */

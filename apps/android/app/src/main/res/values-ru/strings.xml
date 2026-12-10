@@ -1060,4 +1060,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (погода, воздух на улице и поиск мест, запрашивает ваш сервер)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (качество воздуха на улице, через Open-Meteo)</string>
     <string name="about_license_cams">Содержит изменённую информацию Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">Дисплей</string>
+    <string name="device_child_lock">Защита от детей</string>
+    <string name="device_buzzer">Звуковые сигналы</string>
+    <string name="device_rated_power_title">Мощность во включённом состоянии</string>
+    <string name="device_rated_power_hint">Для устройства, которое не измеряет мощность: учитывается в счёте за электричество, пока оно включено.</string>
+    <string name="device_powered_by_title">Питается от</string>
+    <string name="device_powered_by_hint">Розетка с измерением, в которую оно включено. Его расход уже входит в её показания, поэтому не считается дважды.</string>
+    <string name="device_powered_by_none">Не связано</string>
+    <string name="code_error_rated_power_range">Номинальная мощность должна быть от 0 до 10000 Вт</string>
+    <string name="code_error_powered_by_unmetered">Устройство может питаться только от устройства, которое измеряет мощность</string>
+    <string name="code_error_powered_by_loop">Устройство не может питаться от самого себя</string>
 </resources>

@@ -75,6 +75,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -90,6 +91,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.annotation.StringRes
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -342,7 +344,11 @@ fun DeviceSheet(device: Device, user: User, onDismiss: () -> Unit) {
                     enabled,
                 ) { v -> send(DeviceCommand(colorTemp = v)) }
             }
-            listOf(Triple(stringResource(R.string.device_fan_speed), "fan_speed", s.fanSpeed), Triple(stringResource(R.string.device_mode), "mode", s.mode)).forEach { (label, key, current) ->
+            listOf(
+                Triple(stringResource(R.string.device_fan_speed), "fan_speed", s.fanSpeed),
+                Triple(stringResource(R.string.device_mode), "mode", s.mode),
+                Triple(stringResource(R.string.device_display), "led", s.led),
+            ).forEach { (label, key, current) ->
                 val options = s.options[key].orEmpty()
                 if (options.isNotEmpty()) Column {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -351,8 +357,17 @@ fun DeviceSheet(device: Device, user: User, onDismiss: () -> Unit) {
                             options.forEach { option ->
                                 FilterChip(
                                     selected = option == current,
-                                    onClick = { send(if (key == "mode") DeviceCommand(mode = option) else DeviceCommand(fanSpeed = option)) },
-                                    label = { Text(option.replace('_', ' ').replaceFirstChar(Char::uppercase)) },
+                                    onClick = { send(when (key) { "mode" -> DeviceCommand(mode = option); "led" -> DeviceCommand(led = option); else -> DeviceCommand(fanSpeed = option) }) },
+                                    // "Off" and "On" are Domus' words for a display without levels; the levels are the device's.
+                                    label = {
+                                        Text(
+                                            when {
+                                                key == "led" && option == "Off" -> stringResource(R.string.device_off)
+                                                key == "led" && option == "On" -> stringResource(R.string.device_on)
+                                                else -> option.replace('_', ' ').replaceFirstChar(Char::uppercase)
+                                            },
+                                        )
+                                    },
                                     enabled = enabled,
                                 )
                             }
@@ -382,6 +397,17 @@ fun DeviceSheet(device: Device, user: User, onDismiss: () -> Unit) {
                     }
                 }
             }
+
+            listOf(Triple(R.string.device_child_lock, s.childLock, { v: Boolean -> DeviceCommand(childLock = v) }), Triple(R.string.device_buzzer, s.buzzer, { v: Boolean -> DeviceCommand(buzzer = v) }))
+                .forEach { (label, value, command) ->
+                    if (value != null) Row(
+                        Modifier.fillMaxWidth().toggleable(value, enabled = enabled, role = Role.Switch) { send(command(it)) },
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(stringResource(label), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        Switch(value, onCheckedChange = null, enabled = enabled)
+                    }
+                }
 
             val readings = listOfNotNull(
                 s.watts?.let { stringResource(R.string.device_reading_power) to formatWatts(it.toDouble()) },
@@ -441,6 +467,35 @@ fun DeviceSheet(device: Device, user: User, onDismiss: () -> Unit) {
                         { repository.setLeftOnAlert(device, it) },
                     )
                     Text(stringResource(R.string.device_left_on_hint), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
+                }
+            }
+            if (user.isAdmin) {
+                val all by repository.devices.collectAsStateWithLifecycle()
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    if (s.watts == null && device.poweredBy == null) {
+                        // Saved once typing pauses, when the number is valid.
+                        var rated by remember(device.ratedWatts) { mutableStateOf(device.ratedWatts?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() } ?: "") }
+                        val parsed = rated.trim().replace(',', '.').toDoubleOrNull()
+                        val valid = rated.isBlank() || (parsed != null && parsed > 0 && parsed <= 10_000)
+                        Field(
+                            rated, { rated = it }, stringResource(R.string.device_rated_power_title),
+                            keyboard = KeyboardType.Decimal, supporting = stringResource(R.string.device_rated_power_hint), error = !valid,
+                        )
+                        LaunchedEffect(rated) {
+                            kotlinx.coroutines.delay(800)
+                            val next = if (rated.isBlank()) null else parsed
+                            if (valid && next != device.ratedWatts) repository.setRatedWatts(device, next)
+                        }
+                    }
+                    // Only a device that measures power can carry another one's use.
+                    val sources = all.filter { it.id != device.id && (it.state.watts != null || it.id == device.poweredBy) }
+                    Picker(
+                        stringResource(R.string.device_powered_by_title),
+                        listOf<Pair<String?, String>>(null to stringResource(R.string.device_powered_by_none)) + sources.map { it.id to it.name },
+                        device.poweredBy,
+                        { repository.setPoweredBy(device, it) },
+                    )
+                    Text(stringResource(R.string.device_powered_by_hint), style = MaterialTheme.typography.bodySmall, color = c.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp))
                 }
             }
             if (user.isAdmin || device.canEdit) {

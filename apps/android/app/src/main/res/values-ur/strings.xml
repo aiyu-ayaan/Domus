@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (موسم، باہر کی ہوا اور جگہ کی تلاش، آپ کا سرور پوچھتا ہے)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (باہر کی ہوا کا معیار، Open-Meteo کے ذریعے)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service کی تبدیل شدہ معلومات شامل ہیں</string>
+    <string name="device_display">ڈسپلے</string>
+    <string name="device_child_lock">چائلڈ لاک</string>
+    <string name="device_buzzer">بیپ</string>
+    <string name="device_rated_power_title">چالو ہونے پر پاور</string>
+    <string name="device_rated_power_hint">جو ڈیوائس پاور نہیں ناپتی: چالو رہنے تک بجلی کے بل میں شمار ہوتی ہے۔</string>
+    <string name="device_powered_by_title">پاور کا ذریعہ</string>
+    <string name="device_powered_by_hint">وہ میٹر والا پلگ جس میں یہ لگی ہے۔ اس کا استعمال پہلے ہی اس پلگ کی ریڈنگ میں ہے، اس لیے دو بار شمار نہیں ہوتا۔</string>
+    <string name="device_powered_by_none">منسلک نہیں</string>
+    <string name="code_error_rated_power_range">ریٹڈ پاور 0 اور 10000 W کے درمیان ہونی چاہیے</string>
+    <string name="code_error_powered_by_unmetered">ڈیوائس کو صرف پاور ناپنے والی ڈیوائس سے ہی بجلی مل سکتی ہے</string>
+    <string name="code_error_powered_by_loop">ڈیوائس خود سے بجلی نہیں لے سکتی</string>
 </resources>

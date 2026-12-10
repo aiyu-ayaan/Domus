@@ -1044,4 +1044,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (ಹವಾಮಾನ, ಹೊರಗಿನ ಗಾಳಿ ಮತ್ತು ಸ್ಥಳ ಹುಡುಕಾಟ, ನಿಮ್ಮ ಸರ್ವರ್ ಕೇಳುತ್ತದೆ)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (ಹೊರಗಿನ ವಾಯು ಗುಣಮಟ್ಟ, Open-Meteo ಮೂಲಕ)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service ನ ಬದಲಾದ ಮಾಹಿತಿಯನ್ನು ಒಳಗೊಂಡಿದೆ</string>
+    <string name="device_display">ಡಿಸ್ಪ್ಲೇ</string>
+    <string name="device_child_lock">ಚೈಲ್ಡ್ ಲಾಕ್</string>
+    <string name="device_buzzer">ಬೀಪ್</string>
+    <string name="device_rated_power_title">ಆನ್ ಆಗಿರುವಾಗ ಶಕ್ತಿ</string>
+    <string name="device_rated_power_hint">ಶಕ್ತಿ ಅಳೆಯದ ಸಾಧನಕ್ಕೆ: ಆನ್ ಆಗಿರುವವರೆಗೆ ವಿದ್ಯುತ್ ಬಿಲ್‌ನಲ್ಲಿ ಎಣಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="device_powered_by_title">ಶಕ್ತಿ ಮೂಲ</string>
+    <string name="device_powered_by_hint">ಇದನ್ನು ಜೋಡಿಸಿರುವ ಮೀಟರ್ ಇರುವ ಪ್ಲಗ್. ಇದರ ಬಳಕೆ ಈಗಾಗಲೇ ಆ ಪ್ಲಗ್‌ನ ಓದುವಿಕೆಯಲ್ಲಿದೆ, ಹಾಗಾಗಿ ಎರಡು ಬಾರಿ ಎಣಿಸಲಾಗುವುದಿಲ್ಲ.</string>
+    <string name="device_powered_by_none">ಲಿಂಕ್ ಆಗಿಲ್ಲ</string>
+    <string name="code_error_rated_power_range">ರೇಟೆಡ್ ಶಕ್ತಿ 0 ಮತ್ತು 10000 W ನಡುವೆ ಇರಬೇಕು</string>
+    <string name="code_error_powered_by_unmetered">ಶಕ್ತಿ ಅಳೆಯುವ ಸಾಧನದಿಂದ ಮಾತ್ರ ಸಾಧನಕ್ಕೆ ಶಕ್ತಿ ನೀಡಬಹುದು</string>
+    <string name="code_error_powered_by_loop">ಸಾಧನವು ತನ್ನಿಂದಲೇ ಶಕ್ತಿ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ</string>
 </resources>

@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo (thời tiết, không khí ngoài trời và tìm địa điểm, do máy chủ của bạn yêu cầu)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service (chất lượng không khí ngoài trời, qua Open-Meteo)</string>
     <string name="about_license_cams">Chứa thông tin đã chỉnh sửa từ Copernicus Atmosphere Monitoring Service</string>
+    <string name="device_display">Màn hình</string>
+    <string name="device_child_lock">Khóa trẻ em</string>
+    <string name="device_buzzer">Tiếng bíp</string>
+    <string name="device_rated_power_title">Công suất khi bật</string>
+    <string name="device_rated_power_hint">Cho thiết bị không đo công suất: được tính vào hóa đơn điện khi đang bật.</string>
+    <string name="device_powered_by_title">Cấp điện từ</string>
+    <string name="device_powered_by_hint">Ổ cắm đo điện mà thiết bị đang cắm vào. Mức dùng của nó đã nằm trong số đo của ổ cắm đó nên không bị tính hai lần.</string>
+    <string name="device_powered_by_none">Chưa liên kết</string>
+    <string name="code_error_rated_power_range">Công suất định mức phải từ 0 đến 10000 W</string>
+    <string name="code_error_powered_by_unmetered">Thiết bị chỉ có thể được cấp điện từ thiết bị đo công suất</string>
+    <string name="code_error_powered_by_loop">Thiết bị không thể tự cấp điện cho chính nó</string>
 </resources>

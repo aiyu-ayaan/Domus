@@ -206,11 +206,11 @@ fun HomeScreen(user: User, onOpenDevice: (String) -> Unit, onShowDevices: () -> 
 
         val cards: @Composable ColumnScope.() -> Unit = {
             // Cards appear only for what the home can measure, like the web overview.
-            val metered = devices.any { it.state.watts != null }
+            val metered = devices.any { it.state.watts != null || it.ratedWatts != null }
             val overview = energy
             if (metered && overview != null) {
                 val liveWatts = devices.usingWatts(overview.settings.solarDeviceIds)
-                val wattsToDisplay = if (devices.any { it.isOnline && it.state.watts != null }) liveWatts else overview.watts
+                val wattsToDisplay = if (devices.any { it.isOnline && it.drawWatts != null }) liveWatts else overview.watts
 
                 // Both cards take the height of the taller one.
                 Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).enterStaggered(0), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

@@ -1036,4 +1036,15 @@
     <string name="about_lib_open_meteo">Open-Meteo(날씨, 실외 공기, 장소 검색. 서버가 요청)</string>
     <string name="about_lib_copernicus">Copernicus Atmosphere Monitoring Service(실외 대기질, Open-Meteo 경유)</string>
     <string name="about_license_cams">Copernicus Atmosphere Monitoring Service의 수정된 정보를 포함합니다</string>
+    <string name="device_display">디스플레이</string>
+    <string name="device_child_lock">잠금 장치</string>
+    <string name="device_buzzer">알림음</string>
+    <string name="device_rated_power_title">켜졌을 때 전력</string>
+    <string name="device_rated_power_hint">전력을 측정하지 않는 기기용: 켜져 있는 동안 전기 요금에 포함됩니다.</string>
+    <string name="device_powered_by_title">전원 공급</string>
+    <string name="device_powered_by_hint">연결된 전력 측정 플러그입니다. 사용량이 이미 그 플러그 측정값에 포함되므로 두 번 계산되지 않습니다.</string>
+    <string name="device_powered_by_none">연결 안 됨</string>
+    <string name="code_error_rated_power_range">정격 전력은 0~10000 W 사이여야 합니다</string>
+    <string name="code_error_powered_by_unmetered">전력을 측정하는 기기에서만 전원을 공급받을 수 있습니다</string>
+    <string name="code_error_powered_by_loop">기기는 자기 자신에게서 전원을 받을 수 없습니다</string>
 </resources>

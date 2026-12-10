@@ -437,6 +437,18 @@ class DomusRepository(
         scope.launch { attempt { it.setLeftOnAlert(device.id, minutes) }?.let(::replace) ?: replace(device) }
     }
 
+    /** What [device] is billed at while on (null = not counted); shown at once and put back if the server refuses. */
+    fun setRatedWatts(device: Device, watts: Double?) {
+        replace(device.copy(ratedWatts = watts))
+        scope.launch { attempt { it.setRatedWatts(device.id, watts) }?.let(::replace) ?: replace(device) }
+    }
+
+    /** The metered device [device] is plugged into (null = none); shown at once and put back if the server refuses. */
+    fun setPoweredBy(device: Device, parent: String?) {
+        replace(device.copy(poweredBy = parent))
+        scope.launch { attempt { it.setPoweredBy(device.id, parent) }?.let(::replace) ?: replace(device) }
+    }
+
     /** "Ask before switching" for [device]; shown at once and put back if the server refuses. */
     fun setConfirmChanges(device: Device, on: Boolean) {
         replace(device.copy(confirmChanges = on))
