@@ -1266,5 +1266,16 @@
   "weather.snow": "Kar",
   "weather.storm": "Fırtına",
   "weather.title": "Dışarısı",
-  "weather.updated": "Güncellendi {when}"
+  "weather.updated": "Güncellendi {when}",
+  "drawer.display": "Ekran",
+  "drawer.childLock": "Çocuk kilidi",
+  "drawer.buzzer": "Bip sesleri",
+  "drawer.ratedPower.title": "Açıkken güç",
+  "drawer.ratedPower.hint": "Güç ölçmeyen bir cihaz için: açık olduğu sürece elektrik faturasına sayılır.",
+  "drawer.poweredBy.title": "Güç kaynağı",
+  "drawer.poweredBy.hint": "Takılı olduğu ölçümlü priz. Tüketimi zaten o prizin ölçümünde olduğundan iki kez sayılmaz.",
+  "drawer.poweredBy.none": "Bağlı değil",
+  "error.rated_power_range": "Nominal güç 0 ile 10000 W arasında olmalı",
+  "error.powered_by_unmetered": "Bir cihaz yalnızca güç ölçen bir cihazdan beslenebilir",
+  "error.powered_by_loop": "Bir cihaz kendisinden beslenemez"
 }

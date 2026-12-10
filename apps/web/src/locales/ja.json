@@ -1266,5 +1266,16 @@
   "weather.snow": "雪",
   "weather.storm": "雷雨",
   "weather.title": "屋外",
-  "weather.updated": "更新 {when}"
+  "weather.updated": "更新 {when}",
+  "drawer.display": "ディスプレイ",
+  "drawer.childLock": "チャイルドロック",
+  "drawer.buzzer": "操作音",
+  "drawer.ratedPower.title": "オン時の消費電力",
+  "drawer.ratedPower.hint": "電力を測定しない機器用：オンの間、電気料金に計上されます。",
+  "drawer.poweredBy.title": "電源元",
+  "drawer.poweredBy.hint": "接続先の電力測定付きプラグ。使用量はそのプラグの測定値に含まれるため、二重に計上されません。",
+  "drawer.poweredBy.none": "未リンク",
+  "error.rated_power_range": "定格電力は 0〜10000 W にしてください",
+  "error.powered_by_unmetered": "電源元にできるのは電力を測定する機器だけです",
+  "error.powered_by_loop": "機器を自分自身の電源元にはできません"
 }

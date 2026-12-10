@@ -1294,5 +1294,16 @@
   "weather.snow": "Снег",
   "weather.storm": "Гроза",
   "weather.title": "На улице",
-  "weather.updated": "Обновлено {when}"
+  "weather.updated": "Обновлено {when}",
+  "drawer.display": "Дисплей",
+  "drawer.childLock": "Защита от детей",
+  "drawer.buzzer": "Звуковые сигналы",
+  "drawer.ratedPower.title": "Мощность во включённом состоянии",
+  "drawer.ratedPower.hint": "Для устройства, которое не измеряет мощность: учитывается в счёте за электричество, пока оно включено.",
+  "drawer.poweredBy.title": "Питается от",
+  "drawer.poweredBy.hint": "Розетка с измерением, в которую оно включено. Его расход уже входит в её показания, поэтому не считается дважды.",
+  "drawer.poweredBy.none": "Не связано",
+  "error.rated_power_range": "Номинальная мощность должна быть от 0 до 10000 Вт",
+  "error.powered_by_unmetered": "Устройство может питаться только от устройства, которое измеряет мощность",
+  "error.powered_by_loop": "Устройство не может питаться от самого себя"
 }

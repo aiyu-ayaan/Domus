@@ -1266,5 +1266,16 @@
   "weather.snow": "তুষার",
   "weather.storm": "বজ্রঝড়",
   "weather.title": "বাইরে",
-  "weather.updated": "হালনাগাদ {when}"
+  "weather.updated": "হালনাগাদ {when}",
+  "drawer.display": "ডিসপ্লে",
+  "drawer.childLock": "চাইল্ড লক",
+  "drawer.buzzer": "বিপ শব্দ",
+  "drawer.ratedPower.title": "চালু থাকলে শক্তি",
+  "drawer.ratedPower.hint": "যে ডিভাইস শক্তি মাপে না: চালু থাকাকালীন বিদ্যুৎ বিলে গোনা হয়।",
+  "drawer.poweredBy.title": "শক্তির উৎস",
+  "drawer.poweredBy.hint": "যে মিটারযুক্ত প্লাগে এটি লাগানো। এর ব্যবহার ওই প্লাগের রিডিংয়েই আছে, তাই দুবার গোনা হয় না।",
+  "drawer.poweredBy.none": "যুক্ত নয়",
+  "error.rated_power_range": "নির্ধারিত শক্তি 0 থেকে 10000 W-এর মধ্যে হতে হবে",
+  "error.powered_by_unmetered": "একটি ডিভাইস কেবল শক্তি মাপে এমন ডিভাইস থেকে শক্তি পেতে পারে",
+  "error.powered_by_loop": "একটি ডিভাইস নিজের থেকে শক্তি পেতে পারে না"
 }

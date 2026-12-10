@@ -18,6 +18,7 @@ import { keys, useDevices, useDiscovered, useEnergy, useGroups, useRooms, useSce
 import { airQuality, formatKwh, formatMoney, formatNumber, formatWatts } from '@/lib/format'
 import { errorMessage, useToast } from '@/lib/toast'
 import { cn } from '@/lib/cn'
+import { drawWatts } from '@/lib/devices'
 import type { Device, Group, Scene } from '@/lib/types'
 
 type CategoryFilter = 'all' | 'power' | 'lights' | 'air' | 'climate'
@@ -84,9 +85,9 @@ export function OverviewView() {
   const controllable = list.filter((d) => d.device_type !== 'sensor')
   const onCount = controllable.filter((d) => d.is_online && d.state.is_on).length
   // From the live device list (WebSocket), not the energy query, so it moves as devices report.
-  // Solar generation is production, not use.
+  // Solar generation is production, not use; a device on a metered plug is in the plug's reading.
   const solar = energy?.settings.solar_device_ids ?? []
-  const watts = list.reduce((sum, d) => sum + (d.is_online && !solar.includes(d.id) ? d.state.current_power_watts ?? 0 : 0), 0)
+  const watts = list.reduce((sum, d) => sum + (!solar.includes(d.id) ? drawWatts(d) ?? 0 : 0), 0)
   const offline = list.filter((d) => !d.is_online).length
   const aq = airQuality(climate.pm25)
   const date = new Date().toLocaleDateString(formatLocale, { weekday: 'long', day: 'numeric', month: 'long' })
@@ -135,7 +136,7 @@ export function OverviewView() {
 
   // Capability checks: only show metrics & insights when corresponding devices exist
   const hasPowerMeasurements = list.some(
-    (d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null,
+    (d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null || d.rated_watts != null,
   )
   const hasEnergyRecords =
     Boolean(energy?.devices && energy.devices.length > 0) ||

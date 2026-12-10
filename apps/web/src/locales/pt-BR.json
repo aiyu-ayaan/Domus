@@ -1280,5 +1280,16 @@
   "weather.snow": "Neve",
   "weather.storm": "Tempestade",
   "weather.title": "Lá fora",
-  "weather.updated": "Atualizado {when}"
+  "weather.updated": "Atualizado {when}",
+  "drawer.display": "Tela",
+  "drawer.childLock": "Trava infantil",
+  "drawer.buzzer": "Bipes",
+  "drawer.ratedPower.title": "Potência ligado",
+  "drawer.ratedPower.hint": "Para um dispositivo que não mede a potência: conta na conta de luz enquanto estiver ligado.",
+  "drawer.poweredBy.title": "Alimentado por",
+  "drawer.poweredBy.hint": "A tomada com medição em que está ligado. O consumo dele já está na leitura dessa tomada, então não é contado duas vezes.",
+  "drawer.poweredBy.none": "Não vinculado",
+  "error.rated_power_range": "A potência nominal deve ficar entre 0 e 10000 W",
+  "error.powered_by_unmetered": "Um dispositivo só pode ser alimentado por um que mede a potência",
+  "error.powered_by_loop": "Um dispositivo não pode alimentar a si mesmo"
 }

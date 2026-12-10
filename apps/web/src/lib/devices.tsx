@@ -58,6 +58,17 @@ export const integrationLabel: Record<string, string> = {
 
 export const canToggle = (d: Device) => d.state.is_on !== undefined && d.device_type !== 'sensor'
 
+/** What an online device draws: measured, else its rated power while on (scaled by brightness). None when neither is known or a metered plug carries it. */
+export function drawWatts(d: Device): number | undefined {
+  if (!d.is_online || d.powered_by) return undefined
+  if (d.state.current_power_watts != null) return d.state.current_power_watts
+  if (d.rated_watts == null) return undefined
+  if (!d.state.is_on) return 0
+  // A dimmed light draws its brightness' share, never below 10 % (same rule as the server).
+  const b = d.state.brightness
+  return b == null ? d.rated_watts : (d.rated_watts * Math.min(100, Math.max(10, b))) / 100
+}
+
 /** Short one-line status shown on tiles. */
 export function deviceSummary(d: Device): string {
   if (!d.is_online) return t('device.offline')

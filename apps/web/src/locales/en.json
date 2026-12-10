@@ -1266,5 +1266,16 @@
   "weather.snow": "Snow",
   "weather.storm": "Thunderstorm",
   "weather.title": "Outside",
-  "weather.updated": "Updated {when}"
+  "weather.updated": "Updated {when}",
+  "drawer.display": "Display",
+  "drawer.childLock": "Child lock",
+  "drawer.buzzer": "Beeps",
+  "drawer.ratedPower.title": "Power when on",
+  "drawer.ratedPower.hint": "For a device that does not measure power: counted in the electricity bill while it is on.",
+  "drawer.poweredBy.title": "Powered by",
+  "drawer.poweredBy.hint": "The metered plug it is plugged into. Its use is already in that plug's reading, so it is not counted twice.",
+  "drawer.poweredBy.none": "Not linked",
+  "error.rated_power_range": "Rated power must be between 0 and 10000 W",
+  "error.powered_by_unmetered": "A device can only be powered by one that measures power",
+  "error.powered_by_loop": "A device cannot be powered by itself"
 }

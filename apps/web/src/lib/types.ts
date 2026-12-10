@@ -62,6 +62,10 @@ export interface DeviceState {
   fan_cadr?: [number, number]
   mode?: string
   filter_life?: number
+  /** The device's own display light, one of `options.led` ("Off" when dark). */
+  led?: string
+  child_lock?: boolean
+  buzzer?: boolean
   current_power_watts?: number
   voltage?: number
   current_amps?: number
@@ -84,6 +88,10 @@ export interface Device {
   confirm_changes: boolean
   /** Administrators are notified when it stays on longer than this; null = never. */
   left_on_alert_minutes: number | null
+  /** Watts billed while it is on, for a device that does not measure power. */
+  rated_watts: number | null
+  /** The metered device it is plugged into; its use is counted there, not again. */
+  powered_by: string | null
   is_online: boolean
   state: DeviceState
   last_seen: string | null
@@ -103,6 +111,9 @@ export type DeviceCommand = Partial<{
   fan_speed: string
   fan_percent: number
   mode: string
+  led: string
+  child_lock: boolean
+  buzzer: boolean
   /** A mood or effect id; '' stops a running effect. */
   effect: string
   raw: unknown

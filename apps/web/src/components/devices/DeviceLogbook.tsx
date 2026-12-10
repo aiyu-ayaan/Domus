@@ -17,6 +17,7 @@ const FIELD_LABEL: Record<string, string> = {
   fan_speed: 'drawer.fanSpeed',
   fan_percent: 'drawer.fanSpeed',
   mode: 'drawer.mode',
+  led: 'drawer.display',
 }
 
 function what(e: LogEntry, catalog?: EffectCatalog) {

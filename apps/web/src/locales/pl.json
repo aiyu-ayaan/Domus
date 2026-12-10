@@ -1294,5 +1294,16 @@
   "weather.snow": "Śnieg",
   "weather.storm": "Burza",
   "weather.title": "Na zewnątrz",
-  "weather.updated": "Aktualizacja {when}"
+  "weather.updated": "Aktualizacja {when}",
+  "drawer.display": "Wyświetlacz",
+  "drawer.childLock": "Blokada rodzicielska",
+  "drawer.buzzer": "Sygnały dźwiękowe",
+  "drawer.ratedPower.title": "Moc po włączeniu",
+  "drawer.ratedPower.hint": "Dla urządzenia, które nie mierzy mocy: liczone w rachunku za prąd, dopóki jest włączone.",
+  "drawer.poweredBy.title": "Zasilane przez",
+  "drawer.poweredBy.hint": "Gniazdko z pomiarem, do którego jest podłączone. Jego zużycie jest już w odczycie gniazdka, więc nie jest liczone dwa razy.",
+  "drawer.poweredBy.none": "Niepowiązane",
+  "error.rated_power_range": "Moc znamionowa musi wynosić od 0 do 10000 W",
+  "error.powered_by_unmetered": "Urządzenie może być zasilane tylko przez urządzenie mierzące moc",
+  "error.powered_by_loop": "Urządzenie nie może zasilać samego siebie"
 }

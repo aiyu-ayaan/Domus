@@ -1322,5 +1322,16 @@
   "weather.snow": "ثلج",
   "weather.storm": "عاصفة رعدية",
   "weather.title": "في الخارج",
-  "weather.updated": "حُدّث {when}"
+  "weather.updated": "حُدّث {when}",
+  "drawer.display": "الشاشة",
+  "drawer.childLock": "قفل الأطفال",
+  "drawer.buzzer": "الصفير",
+  "drawer.ratedPower.title": "الطاقة عند التشغيل",
+  "drawer.ratedPower.hint": "لجهاز لا يقيس الطاقة: تُحتسب في فاتورة الكهرباء أثناء تشغيله.",
+  "drawer.poweredBy.title": "يعمل عبر",
+  "drawer.poweredBy.hint": "المقبس الذكي الموصول به. استهلاكه محسوب بالفعل في قراءة ذلك المقبس، فلا يُحتسب مرتين.",
+  "drawer.poweredBy.none": "غير مرتبط",
+  "error.rated_power_range": "يجب أن تكون الطاقة المقدرة بين 0 و10000 واط",
+  "error.powered_by_unmetered": "لا يمكن تغذية جهاز إلا من جهاز يقيس الطاقة",
+  "error.powered_by_loop": "لا يمكن أن يتغذى جهاز من نفسه"
 }

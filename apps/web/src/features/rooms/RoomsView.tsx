@@ -13,7 +13,7 @@ import { DeviceDrawer } from '@/components/devices/DeviceDrawer'
 import { api } from '@/lib/api'
 import { useCanControl, useIsAdmin } from '@/lib/auth'
 import { keys, useDevices, useRooms } from '@/lib/queries'
-import { roomIcon, roomIconChoices } from '@/lib/devices'
+import { drawWatts, roomIcon, roomIconChoices } from '@/lib/devices'
 import { errorMessage, useToast } from '@/lib/toast'
 import { formatWatts } from '@/lib/format'
 import { cn } from '@/lib/cn'
@@ -42,7 +42,7 @@ export function RoomsView() {
             const inRoom = devices.filter((d) => d.room_id === r.id)
             const on = inRoom.filter((d) => d.is_online && d.state.is_on).length
             const offline = inRoom.filter((d) => !d.is_online).length
-            const watts = inRoom.reduce((s, d) => s + (d.is_online ? d.state.current_power_watts ?? 0 : 0), 0)
+            const watts = inRoom.reduce((s, d) => s + (drawWatts(d) ?? 0), 0)
             return (
               <Link key={r.id} to={`/rooms/${r.id}`} className="group flex items-center gap-3 rounded-lg border border-border bg-panel p-4 transition-colors duration-fast hover:border-border-strong">
                 <Icon size={20} className={on ? 'text-on' : 'text-subtle'} aria-hidden />

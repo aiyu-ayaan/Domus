@@ -1266,5 +1266,16 @@
   "weather.snow": "ಹಿಮ",
   "weather.storm": "ಗುಡುಗು ಸಹಿತ ಮಳೆ",
   "weather.title": "ಹೊರಗೆ",
-  "weather.updated": "ನವೀಕರಿಸಲಾಗಿದೆ {when}"
+  "weather.updated": "ನವೀಕರಿಸಲಾಗಿದೆ {when}",
+  "drawer.display": "ಡಿಸ್ಪ್ಲೇ",
+  "drawer.childLock": "ಚೈಲ್ಡ್ ಲಾಕ್",
+  "drawer.buzzer": "ಬೀಪ್",
+  "drawer.ratedPower.title": "ಆನ್ ಆಗಿರುವಾಗ ಶಕ್ತಿ",
+  "drawer.ratedPower.hint": "ಶಕ್ತಿ ಅಳೆಯದ ಸಾಧನಕ್ಕೆ: ಆನ್ ಆಗಿರುವವರೆಗೆ ವಿದ್ಯುತ್ ಬಿಲ್‌ನಲ್ಲಿ ಎಣಿಸಲಾಗುತ್ತದೆ.",
+  "drawer.poweredBy.title": "ಶಕ್ತಿ ಮೂಲ",
+  "drawer.poweredBy.hint": "ಇದನ್ನು ಜೋಡಿಸಿರುವ ಮೀಟರ್ ಇರುವ ಪ್ಲಗ್. ಇದರ ಬಳಕೆ ಈಗಾಗಲೇ ಆ ಪ್ಲಗ್‌ನ ಓದುವಿಕೆಯಲ್ಲಿದೆ, ಹಾಗಾಗಿ ಎರಡು ಬಾರಿ ಎಣಿಸಲಾಗುವುದಿಲ್ಲ.",
+  "drawer.poweredBy.none": "ಲಿಂಕ್ ಆಗಿಲ್ಲ",
+  "error.rated_power_range": "ರೇಟೆಡ್ ಶಕ್ತಿ 0 ಮತ್ತು 10000 W ನಡುವೆ ಇರಬೇಕು",
+  "error.powered_by_unmetered": "ಶಕ್ತಿ ಅಳೆಯುವ ಸಾಧನದಿಂದ ಮಾತ್ರ ಸಾಧನಕ್ಕೆ ಶಕ್ತಿ ನೀಡಬಹುದು",
+  "error.powered_by_loop": "ಸಾಧನವು ತನ್ನಿಂದಲೇ ಶಕ್ತಿ ಪಡೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ"
 }

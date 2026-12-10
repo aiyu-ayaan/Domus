@@ -1266,5 +1266,16 @@
   "weather.snow": "Salju",
   "weather.storm": "Badai petir",
   "weather.title": "Di luar",
-  "weather.updated": "Diperbarui {when}"
+  "weather.updated": "Diperbarui {when}",
+  "drawer.display": "Layar",
+  "drawer.childLock": "Kunci anak",
+  "drawer.buzzer": "Bunyi bip",
+  "drawer.ratedPower.title": "Daya saat menyala",
+  "drawer.ratedPower.hint": "Untuk perangkat yang tidak mengukur daya: dihitung dalam tagihan listrik selama menyala.",
+  "drawer.poweredBy.title": "Daya dari",
+  "drawer.poweredBy.hint": "Colokan pintar berpengukur tempat perangkat ini terpasang. Pemakaiannya sudah ada di pembacaan colokan itu, jadi tidak dihitung dua kali.",
+  "drawer.poweredBy.none": "Tidak ditautkan",
+  "error.rated_power_range": "Daya terukur harus antara 0 dan 10000 W",
+  "error.powered_by_unmetered": "Perangkat hanya bisa mendapat daya dari perangkat yang mengukur daya",
+  "error.powered_by_loop": "Perangkat tidak bisa mendapat daya dari dirinya sendiri"
 }

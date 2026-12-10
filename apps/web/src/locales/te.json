@@ -1266,5 +1266,16 @@
   "weather.snow": "మంచు",
   "weather.storm": "ఉరుములతో వర్షం",
   "weather.title": "బయట",
-  "weather.updated": "నవీకరించబడింది {when}"
+  "weather.updated": "నవీకరించబడింది {when}",
+  "drawer.display": "డిస్‌ప్లే",
+  "drawer.childLock": "చైల్డ్ లాక్",
+  "drawer.buzzer": "బీప్",
+  "drawer.ratedPower.title": "ఆన్‌లో ఉన్నప్పుడు పవర్",
+  "drawer.ratedPower.hint": "పవర్ కొలవని పరికరానికి: ఆన్‌లో ఉన్నంతకాలం కరెంటు బిల్లులో లెక్కిస్తారు.",
+  "drawer.poweredBy.title": "పవర్ మూలం",
+  "drawer.poweredBy.hint": "ఇది కనెక్ట్ అయిన మీటర్ ఉన్న ప్లగ్. దీని వినియోగం ఇప్పటికే ఆ ప్లగ్ రీడింగ్‌లో ఉంది, కాబట్టి రెండుసార్లు లెక్కించబడదు.",
+  "drawer.poweredBy.none": "లింక్ కాలేదు",
+  "error.rated_power_range": "రేటెడ్ పవర్ 0 నుండి 10000 W మధ్య ఉండాలి",
+  "error.powered_by_unmetered": "పవర్ కొలిచే పరికరం నుండే పరికరానికి పవర్ అందించవచ్చు",
+  "error.powered_by_loop": "పరికరం తన నుండే పవర్ పొందలేదు"
 }

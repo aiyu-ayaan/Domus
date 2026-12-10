@@ -1266,5 +1266,16 @@
   "weather.snow": "雪",
   "weather.storm": "雷暴",
   "weather.title": "室外",
-  "weather.updated": "更新于{when}"
+  "weather.updated": "更新于{when}",
+  "drawer.display": "显示屏",
+  "drawer.childLock": "童锁",
+  "drawer.buzzer": "提示音",
+  "drawer.ratedPower.title": "开启时功率",
+  "drawer.ratedPower.hint": "适用于不测量功率的设备：开启期间计入电费。",
+  "drawer.poweredBy.title": "供电来源",
+  "drawer.poweredBy.hint": "它所插的计量插座。其用电已包含在该插座的读数中，因此不会重复计算。",
+  "drawer.poweredBy.none": "未关联",
+  "error.rated_power_range": "额定功率必须在 0 到 10000 W 之间",
+  "error.powered_by_unmetered": "设备只能由测量功率的设备供电",
+  "error.powered_by_loop": "设备不能由自身供电"
 }

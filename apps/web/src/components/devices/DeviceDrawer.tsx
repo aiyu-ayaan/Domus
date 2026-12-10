@@ -14,7 +14,7 @@ import { FanSpeedSlider } from './FanSpeedSlider'
 import { LightColorControls } from './LightColorControls'
 import { LightEffects, LightMoods, useEffectCatalog } from './LightScenes'
 import { api } from '@/lib/api'
-import { keys, useCommand, useEnergy, useRooms } from '@/lib/queries'
+import { keys, useCommand, useDevices, useEnergy, useRooms } from '@/lib/queries'
 import { useCanControl, useIsAdmin } from '@/lib/auth'
 import { errorMessage, useToast } from '@/lib/toast'
 import { canToggle, deviceTypeLabel, integrationLabel } from '@/lib/devices'
@@ -53,6 +53,7 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
   const control = useCanControl() && device.can_control && device.is_online
   const admin = useIsAdmin()
   const { data: rooms = [] } = useRooms()
+  const { data: devices = [] } = useDevices()
   const { data: energy } = useEnergy()
   const qc = useQueryClient()
   const toast = useToast()
@@ -76,7 +77,9 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
   const [confirm, setConfirm] = useState(false)
 
   const metered = s.current_power_watts != null
-  const history = useQuery({ queryKey: keys.energyHistory('day', device.id), queryFn: () => api.energyHistory('day', device.id), enabled: metered })
+  // Estimated use is sampled like a meter's, so it has a chart too.
+  const billed = metered || device.rated_watts != null
+  const history = useQuery({ queryKey: keys.energyHistory('day', device.id), queryFn: () => api.energyHistory('day', device.id), enabled: billed })
   const send = (cmd: DeviceCommand) => command.mutate({ id: device.id, cmd })
 
   const save = useMutation({
@@ -94,6 +97,23 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.devices }),
     onError: (e) => toast.push({ tone: 'error', title: t('drawer.saveFailed'), message: errorMessage(e) }),
   })
+  const power = useMutation({
+    mutationFn: (b: { rated_watts?: number | null; powered_by?: string | null }) => api.updateDevice(device.id, b),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: keys.devices })
+      qc.invalidateQueries({ queryKey: keys.energy })
+    },
+    onError: (e) => toast.push({ tone: 'error', title: t('drawer.saveFailed'), message: errorMessage(e) }),
+  })
+  const [rated, setRated] = useState(device.rated_watts?.toString() ?? '')
+  useEffect(() => setRated(device.rated_watts?.toString() ?? ''), [device.rated_watts])
+  const saveRated = () => {
+    const w = rated.trim() ? Number(rated) : null
+    if (w !== device.rated_watts && (w === null || (w > 0 && w <= 10000))) power.mutate({ rated_watts: w })
+    else setRated(device.rated_watts?.toString() ?? '')
+  }
+  // Only a device that measures power can carry another one's use.
+  const sources = devices.filter((d) => d.id !== device.id && (d.state.current_power_watts != null || d.id === device.powered_by))
   const leftOn = useMutation({
     mutationFn: (minutes: number | null) => api.updateDevice(device.id, { left_on_alert_minutes: minutes }),
     onSuccess: () => qc.invalidateQueries({ queryKey: keys.devices }),
@@ -133,6 +153,9 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
   else if (typeof s.battery_low === 'boolean') readings.push([t('reading.battery'), t(s.battery_low ? 'reading.low' : 'reading.ok')])
   const fan = s.options?.fan_speed
   const modes = s.options?.mode
+  const leds = s.options?.led
+  // "Off" and "On" are Domus' words for a display without levels; the levels themselves are the device's.
+  const ledLabel = (o: string) => (o === 'Off' ? t('device.off') : o === 'On' ? t('device.on') : o)
 
   const isLight = device.device_type === 'light' || s.color != null || s.color_temp != null || s.brightness != null
 
@@ -147,7 +170,7 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
         <Button variant="ghost" size="sm" aria-label={t('drawer.refresh')} icon={<ArrowsClockwise size={16} />} loading={refresh.isPending} onClick={() => refresh.mutate()} />
       </div>
 
-      {(canToggle(device) || isLight || fan?.length || modes?.length) && (
+      {(canToggle(device) || isLight || fan?.length || modes?.length || leds?.length || s.child_lock != null || s.buzzer != null) && (
         <Section title={t('drawer.controls')}>
           <div className="rounded-lg border border-border px-4">
             {canToggle(device) && (
@@ -212,6 +235,21 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
                 <FanSpeedSlider device={device} disabled={!control} className="pb-3" />
               </div>
             )}
+            {leds && leds.length > 0 && (
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 last:border-0">
+                <span className="text-body">{t('drawer.display')}</span>
+                <Segmented size="sm" label={t('drawer.display')} value={s.led} options={leds.map((o) => ({ value: o, label: ledLabel(o) }))} onChange={(v) => control && send({ led: v })} />
+              </div>
+            )}
+            {([['child_lock', 'drawer.childLock'], ['buzzer', 'drawer.buzzer']] as const).map(
+              ([key, label]) =>
+                s[key] != null && (
+                  <div key={key} className="flex min-h-12 items-center justify-between border-b border-border last:border-0">
+                    <span className="text-body">{t(label)}</span>
+                    <Switch checked={!!s[key]} onChange={(v) => send({ [key]: v })} label={t(label)} disabled={!control} />
+                  </div>
+                ),
+            )}
           </div>
         </Section>
       )}
@@ -228,7 +266,7 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
         </Section>
       )}
 
-      {metered && (
+      {billed && (
         <Section title={t('drawer.energy24')}>
           <EnergyChart points={history.data ?? []} range="day" currency={energy?.settings.currency ?? 'USD'} height={120} />
         </Section>
@@ -280,6 +318,40 @@ function Detail({ device, onClose }: { device: Device; onClose: () => void }) {
                   </option>
                 ))}
             </SelectField>
+          )}
+          {admin && (
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {!metered && (
+                <Field
+                  label={t('drawer.ratedPower.title')}
+                  hint={t('drawer.ratedPower.hint')}
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  max={10000}
+                  placeholder="W"
+                  value={rated}
+                  disabled={power.isPending || !!device.powered_by}
+                  onChange={(e) => setRated(e.target.value)}
+                  onBlur={saveRated}
+                  onKeyDown={(e) => e.key === 'Enter' && saveRated()}
+                />
+              )}
+              <SelectField
+                label={t('drawer.poweredBy.title')}
+                hint={t('drawer.poweredBy.hint')}
+                value={device.powered_by ?? ''}
+                disabled={power.isPending}
+                onChange={(e) => power.mutate({ powered_by: e.target.value || null })}
+              >
+                <option value="">{t('drawer.poweredBy.none')}</option>
+                {sources.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {d.name}
+                  </option>
+                ))}
+              </SelectField>
+            </div>
           )}
           <div className="mt-4 flex flex-wrap justify-between gap-2">
             {admin ? (

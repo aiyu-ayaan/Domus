@@ -1266,5 +1266,16 @@
   "weather.snow": "雪",
   "weather.storm": "雷雨",
   "weather.title": "室外",
-  "weather.updated": "更新於{when}"
+  "weather.updated": "更新於{when}",
+  "drawer.display": "顯示螢幕",
+  "drawer.childLock": "兒童鎖",
+  "drawer.buzzer": "提示音",
+  "drawer.ratedPower.title": "開啟時功率",
+  "drawer.ratedPower.hint": "適用於不測量功率的裝置：開啟期間計入電費。",
+  "drawer.poweredBy.title": "供電來源",
+  "drawer.poweredBy.hint": "它所插的計量插座。其用電已包含在該插座的讀數中，因此不會重複計算。",
+  "drawer.poweredBy.none": "未連結",
+  "error.rated_power_range": "額定功率必須介於 0 到 10000 W",
+  "error.powered_by_unmetered": "裝置只能由會測量功率的裝置供電",
+  "error.powered_by_loop": "裝置不能由自身供電"
 }

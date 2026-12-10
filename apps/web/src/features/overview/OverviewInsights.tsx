@@ -5,6 +5,7 @@ import { Wind, Lightning, Thermometer, DropHalf } from '@phosphor-icons/react'
 import { Card, CardHeader, Badge } from '@/components/ui/Card'
 import { Segmented, Switch } from '@/components/ui/Controls'
 import { EnergyChart } from '@/components/devices/EnergyChart'
+import { drawWatts } from '@/lib/devices'
 import { FanSpeedSlider } from '@/components/devices/FanSpeedSlider'
 import { airQuality, formatMoney, formatNumber, formatWatts } from '@/lib/format'
 import { useCanControl } from '@/lib/auth'
@@ -41,7 +42,7 @@ export function OverviewInsights({
 
   // Capability checks: only show cards if relevant devices actually exist
   const hasPowerDevices = devices.some(
-    (d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null,
+    (d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null || d.rated_watts != null,
   )
   const hasEnergyRecords =
     Boolean(energy?.devices && energy.devices.length > 0) ||
@@ -284,15 +285,15 @@ export function OverviewInsights({
               </div>
             ) : null}
 
-            {devices.some((d) => (d.state.current_power_watts ?? 0) > 0) && (
+            {devices.some((d) => (drawWatts(d) ?? 0) > 0) && (
               <div className="border-t border-border pt-3">
                 <p className="mb-2 text-caption font-medium uppercase tracking-wider text-muted">
                   {t('insights.drawing')}
                 </p>
                 <div className="space-y-1.5">
                   {devices
-                    .filter((d) => d.is_online && (d.state.current_power_watts ?? 0) > 0)
-                    .sort((a, b) => (b.state.current_power_watts ?? 0) - (a.state.current_power_watts ?? 0))
+                    .filter((d) => (drawWatts(d) ?? 0) > 0)
+                    .sort((a, b) => (drawWatts(b) ?? 0) - (drawWatts(a) ?? 0))
                     .slice(0, 3)
                     .map((d) => {
                       const roomName = rooms.find((r) => r.id === d.room_id)?.name
@@ -307,7 +308,7 @@ export function OverviewInsights({
                             {roomName && <span className="ms-1.5 text-caption text-muted">· {roomName}</span>}
                           </span>
                           <span className="tabular text-muted">
-                            {formatWatts(d.state.current_power_watts)}
+                            {formatWatts(drawWatts(d))}
                           </span>
                         </div>
                       )

@@ -1266,5 +1266,16 @@
   "weather.snow": "Schnee",
   "weather.storm": "Gewitter",
   "weather.title": "Draußen",
-  "weather.updated": "Aktualisiert {when}"
+  "weather.updated": "Aktualisiert {when}",
+  "drawer.display": "Anzeige",
+  "drawer.childLock": "Kindersicherung",
+  "drawer.buzzer": "Signaltöne",
+  "drawer.ratedPower.title": "Leistung im Betrieb",
+  "drawer.ratedPower.hint": "Für Geräte ohne Strommessung: wird auf der Stromrechnung gezählt, solange das Gerät an ist.",
+  "drawer.poweredBy.title": "Versorgt über",
+  "drawer.poweredBy.hint": "Die messende Steckdose, an der es hängt. Sein Verbrauch steckt schon in deren Messung und wird nicht doppelt gezählt.",
+  "drawer.poweredBy.none": "Nicht verknüpft",
+  "error.rated_power_range": "Die Nennleistung muss zwischen 0 und 10000 W liegen",
+  "error.powered_by_unmetered": "Ein Gerät kann nur über ein Gerät versorgt werden, das Strom misst",
+  "error.powered_by_loop": "Ein Gerät kann sich nicht selbst versorgen"
 }

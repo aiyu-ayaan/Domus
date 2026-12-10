@@ -1266,5 +1266,16 @@
   "weather.snow": "ਬਰਫ਼",
   "weather.storm": "ਤੂਫ਼ਾਨ",
   "weather.title": "ਬਾਹਰ",
-  "weather.updated": "ਅੱਪਡੇਟ {when}"
+  "weather.updated": "ਅੱਪਡੇਟ {when}",
+  "drawer.display": "ਡਿਸਪਲੇ",
+  "drawer.childLock": "ਚਾਈਲਡ ਲੌਕ",
+  "drawer.buzzer": "ਬੀਪ",
+  "drawer.ratedPower.title": "ਚਾਲੂ ਹੋਣ 'ਤੇ ਪਾਵਰ",
+  "drawer.ratedPower.hint": "ਜੋ ਡਿਵਾਈਸ ਪਾਵਰ ਨਹੀਂ ਮਾਪਦਾ: ਚਾਲੂ ਰਹਿਣ ਤੱਕ ਬਿਜਲੀ ਬਿੱਲ ਵਿੱਚ ਗਿਣਿਆ ਜਾਂਦਾ ਹੈ।",
+  "drawer.poweredBy.title": "ਪਾਵਰ ਸਰੋਤ",
+  "drawer.poweredBy.hint": "ਮੀਟਰ ਵਾਲਾ ਪਲੱਗ ਜਿਸ ਵਿੱਚ ਇਹ ਲੱਗਾ ਹੈ। ਇਸਦੀ ਵਰਤੋਂ ਪਹਿਲਾਂ ਹੀ ਉਸ ਪਲੱਗ ਦੀ ਰੀਡਿੰਗ ਵਿੱਚ ਹੈ, ਇਸ ਲਈ ਦੋ ਵਾਰ ਨਹੀਂ ਗਿਣੀ ਜਾਂਦੀ।",
+  "drawer.poweredBy.none": "ਜੁੜਿਆ ਨਹੀਂ",
+  "error.rated_power_range": "ਰੇਟਡ ਪਾਵਰ 0 ਅਤੇ 10000 W ਦੇ ਵਿਚਕਾਰ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
+  "error.powered_by_unmetered": "ਡਿਵਾਈਸ ਨੂੰ ਸਿਰਫ਼ ਪਾਵਰ ਮਾਪਣ ਵਾਲੇ ਡਿਵਾਈਸ ਤੋਂ ਹੀ ਬਿਜਲੀ ਮਿਲ ਸਕਦੀ ਹੈ",
+  "error.powered_by_loop": "ਡਿਵਾਈਸ ਆਪਣੇ ਆਪ ਤੋਂ ਬਿਜਲੀ ਨਹੀਂ ਲੈ ਸਕਦਾ"
 }

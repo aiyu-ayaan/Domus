@@ -1266,5 +1266,16 @@
   "weather.snow": "മഞ്ഞുവീഴ്ച",
   "weather.storm": "ഇടിമിന്നൽ",
   "weather.title": "പുറത്ത്",
-  "weather.updated": "പുതുക്കിയത് {when}"
+  "weather.updated": "പുതുക്കിയത് {when}",
+  "drawer.display": "ഡിസ്‌പ്ലേ",
+  "drawer.childLock": "ചൈൽഡ് ലോക്ക്",
+  "drawer.buzzer": "ബീപ്പ്",
+  "drawer.ratedPower.title": "ഓൺ ആയിരിക്കുമ്പോഴുള്ള പവർ",
+  "drawer.ratedPower.hint": "പവർ അളക്കാത്ത ഉപകരണത്തിന്: ഓൺ ആയിരിക്കുന്നിടത്തോളം വൈദ്യുതി ബില്ലിൽ കണക്കാക്കും.",
+  "drawer.poweredBy.title": "പവർ സ്രോതസ്സ്",
+  "drawer.poweredBy.hint": "ഇത് ഘടിപ്പിച്ചിരിക്കുന്ന മീറ്ററുള്ള പ്ലഗ്. ഇതിന്റെ ഉപയോഗം ആ പ്ലഗിന്റെ റീഡിംഗിൽ തന്നെയുണ്ട്, അതിനാൽ രണ്ടുതവണ കണക്കാക്കില്ല.",
+  "drawer.poweredBy.none": "ബന്ധിപ്പിച്ചിട്ടില്ല",
+  "error.rated_power_range": "റേറ്റഡ് പവർ 0-നും 10000 W-നും ഇടയിലായിരിക്കണം",
+  "error.powered_by_unmetered": "പവർ അളക്കുന്ന ഉപകരണത്തിൽ നിന്ന് മാത്രമേ ഒരു ഉപകരണത്തിന് പവർ ലഭിക്കൂ",
+  "error.powered_by_loop": "ഒരു ഉപകരണത്തിന് സ്വയം പവർ നൽകാനാവില്ല"
 }

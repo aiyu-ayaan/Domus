@@ -1266,5 +1266,16 @@
   "weather.snow": "برف",
   "weather.storm": "آندھی طوفان",
   "weather.title": "باہر",
-  "weather.updated": "اپ ڈیٹ {when}"
+  "weather.updated": "اپ ڈیٹ {when}",
+  "drawer.display": "ڈسپلے",
+  "drawer.childLock": "چائلڈ لاک",
+  "drawer.buzzer": "بیپ",
+  "drawer.ratedPower.title": "چالو ہونے پر پاور",
+  "drawer.ratedPower.hint": "جو ڈیوائس پاور نہیں ناپتی: چالو رہنے تک بجلی کے بل میں شمار ہوتی ہے۔",
+  "drawer.poweredBy.title": "پاور کا ذریعہ",
+  "drawer.poweredBy.hint": "وہ میٹر والا پلگ جس میں یہ لگی ہے۔ اس کا استعمال پہلے ہی اس پلگ کی ریڈنگ میں ہے، اس لیے دو بار شمار نہیں ہوتا۔",
+  "drawer.poweredBy.none": "منسلک نہیں",
+  "error.rated_power_range": "ریٹڈ پاور 0 اور 10000 W کے درمیان ہونی چاہیے",
+  "error.powered_by_unmetered": "ڈیوائس کو صرف پاور ناپنے والی ڈیوائس سے ہی بجلی مل سکتی ہے",
+  "error.powered_by_loop": "ڈیوائس خود سے بجلی نہیں لے سکتی"
 }

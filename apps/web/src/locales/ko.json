@@ -1266,5 +1266,16 @@
   "weather.snow": "눈",
   "weather.storm": "뇌우",
   "weather.title": "실외",
-  "weather.updated": "업데이트 {when}"
+  "weather.updated": "업데이트 {when}",
+  "drawer.display": "디스플레이",
+  "drawer.childLock": "잠금 장치",
+  "drawer.buzzer": "알림음",
+  "drawer.ratedPower.title": "켜졌을 때 전력",
+  "drawer.ratedPower.hint": "전력을 측정하지 않는 기기용: 켜져 있는 동안 전기 요금에 포함됩니다.",
+  "drawer.poweredBy.title": "전원 공급",
+  "drawer.poweredBy.hint": "연결된 전력 측정 플러그입니다. 사용량이 이미 그 플러그 측정값에 포함되므로 두 번 계산되지 않습니다.",
+  "drawer.poweredBy.none": "연결 안 됨",
+  "error.rated_power_range": "정격 전력은 0~10000 W 사이여야 합니다",
+  "error.powered_by_unmetered": "전력을 측정하는 기기에서만 전원을 공급받을 수 있습니다",
+  "error.powered_by_loop": "기기는 자기 자신에게서 전원을 받을 수 없습니다"
 }

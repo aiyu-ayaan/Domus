@@ -1266,5 +1266,16 @@
   "weather.snow": "हिमवर्षाव",
   "weather.storm": "वादळी पाऊस",
   "weather.title": "बाहेर",
-  "weather.updated": "अद्ययावत {when}"
+  "weather.updated": "अद्ययावत {when}",
+  "drawer.display": "डिस्प्ले",
+  "drawer.childLock": "चाइल्ड लॉक",
+  "drawer.buzzer": "बीप",
+  "drawer.ratedPower.title": "चालू असताना पॉवर",
+  "drawer.ratedPower.hint": "जे उपकरण पॉवर मोजत नाही: चालू असेपर्यंत वीज बिलात मोजले जाते.",
+  "drawer.poweredBy.title": "पॉवर स्रोत",
+  "drawer.poweredBy.hint": "ज्या मीटर असलेल्या प्लगला ते जोडले आहे. त्याचा वापर आधीच त्या प्लगच्या रीडिंगमध्ये आहे, म्हणून दोनदा मोजला जात नाही.",
+  "drawer.poweredBy.none": "जोडलेले नाही",
+  "error.rated_power_range": "रेटेड पॉवर 0 ते 10000 W दरम्यान असावी",
+  "error.powered_by_unmetered": "उपकरणाला फक्त पॉवर मोजणाऱ्या उपकरणाकडूनच वीज मिळू शकते",
+  "error.powered_by_loop": "उपकरण स्वतःकडून वीज घेऊ शकत नाही"
 }

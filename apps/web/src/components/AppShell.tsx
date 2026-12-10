@@ -379,7 +379,7 @@ export function AppShell() {
   useServerLinks() // fetched on every launch so the desktop app follows address changes made elsewhere
 
   const hasEnergy =
-    devices.some((d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null) ||
+    devices.some((d) => d.state.current_power_watts != null || d.state.today_energy_kwh != null || d.rated_watts != null) ||
     Boolean(energy?.devices && energy.devices.length > 0) ||
     Boolean(energy?.cycle_kwh && energy.cycle_kwh > 0)
 

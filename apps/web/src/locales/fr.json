@@ -1280,5 +1280,16 @@
   "weather.snow": "Neige",
   "weather.storm": "Orage",
   "weather.title": "Dehors",
-  "weather.updated": "Mis à jour {when}"
+  "weather.updated": "Mis à jour {when}",
+  "drawer.display": "Écran",
+  "drawer.childLock": "Verrouillage enfant",
+  "drawer.buzzer": "Bips",
+  "drawer.ratedPower.title": "Puissance allumé",
+  "drawer.ratedPower.hint": "Pour un appareil qui ne mesure pas sa puissance : compté dans la facture d'électricité tant qu'il est allumé.",
+  "drawer.poweredBy.title": "Alimenté par",
+  "drawer.poweredBy.hint": "La prise avec mesure sur laquelle il est branché. Sa consommation figure déjà dans cette prise, elle n'est pas comptée deux fois.",
+  "drawer.poweredBy.none": "Non lié",
+  "error.rated_power_range": "La puissance nominale doit être comprise entre 0 et 10000 W",
+  "error.powered_by_unmetered": "Un appareil ne peut être alimenté que par un appareil qui mesure la puissance",
+  "error.powered_by_loop": "Un appareil ne peut pas s'alimenter lui-même"
 }

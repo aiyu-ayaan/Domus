@@ -1266,5 +1266,16 @@
   "weather.snow": "હિમવર્ષા",
   "weather.storm": "વાવાઝોડું",
   "weather.title": "બહાર",
-  "weather.updated": "અપડેટ {when}"
+  "weather.updated": "અપડેટ {when}",
+  "drawer.display": "ડિસ્પ્લે",
+  "drawer.childLock": "ચાઇલ્ડ લૉક",
+  "drawer.buzzer": "બીપ",
+  "drawer.ratedPower.title": "ચાલુ હોય ત્યારે પાવર",
+  "drawer.ratedPower.hint": "જે ઉપકરણ પાવર માપતું નથી: ચાલુ હોય ત્યાં સુધી વીજળી બિલમાં ગણાય છે.",
+  "drawer.poweredBy.title": "પાવર સ્રોત",
+  "drawer.poweredBy.hint": "જે મીટરવાળા પ્લગમાં તે લાગેલું છે. તેનો વપરાશ એ પ્લગના રીડિંગમાં જ છે, તેથી બે વાર ગણાતો નથી.",
+  "drawer.poweredBy.none": "જોડાયેલ નથી",
+  "error.rated_power_range": "રેટેડ પાવર 0 અને 10000 W વચ્ચે હોવો જોઈએ",
+  "error.powered_by_unmetered": "ઉપકરણને માત્ર પાવર માપતા ઉપકરણથી જ પાવર મળી શકે",
+  "error.powered_by_loop": "ઉપકરણ પોતાનાથી પાવર મેળવી શકતું નથી"
 }

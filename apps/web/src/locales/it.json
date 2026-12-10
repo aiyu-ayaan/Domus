@@ -1280,5 +1280,16 @@
   "weather.snow": "Neve",
   "weather.storm": "Temporale",
   "weather.title": "Fuori",
-  "weather.updated": "Aggiornato {when}"
+  "weather.updated": "Aggiornato {when}",
+  "drawer.display": "Display",
+  "drawer.childLock": "Blocco bambini",
+  "drawer.buzzer": "Segnali acustici",
+  "drawer.ratedPower.title": "Potenza da acceso",
+  "drawer.ratedPower.hint": "Per un dispositivo che non misura la potenza: conteggiato nella bolletta finché è acceso.",
+  "drawer.poweredBy.title": "Alimentato da",
+  "drawer.poweredBy.hint": "La presa con misurazione a cui è collegato. Il suo consumo è già nella lettura della presa, quindi non viene contato due volte.",
+  "drawer.poweredBy.none": "Non collegato",
+  "error.rated_power_range": "La potenza nominale deve essere tra 0 e 10000 W",
+  "error.powered_by_unmetered": "Un dispositivo può essere alimentato solo da uno che misura la potenza",
+  "error.powered_by_loop": "Un dispositivo non può alimentare se stesso"
 }
